@@ -1,7 +1,5 @@
-# Prompt Forge v25.18.0 — Semantic Safety Reframe
+Prompt Forge v25.37.1 — stability release.
 
-This build restores a simple, reliable Safety Rewrite workflow: the original request is the source of truth, the selected safety tier controls the degree of language normalization, and the model is instructed to preserve concrete visual facts without inventing new ones.
+This release deliberately preserves the v25.36 single-file runtime because Android content:// viewers may not load sibling JavaScript files reliably. The complete application logic remains embedded in index.html, so buttons and navigation work when the HTML is opened locally as well as when deployed to GitHub Pages. The standalone script0.js and script1.js files are included as source/reference copies and are not required by index.html.
 
-Safety Rewrite uses one text-model request rather than a fragile two-pass chain. It does not attempt to bypass a target model's safeguards. It is designed to turn potentially problematic wording into genuinely neutral, model-ready language while preserving legitimate visual information whenever possible.
-
-Replace the files in the repository root, especially `index.html` and `sw.js`, and allow the new service-worker cache to install.
+The service worker cache is versioned independently so GitHub Pages can replace an older cached application shell. No compiler-generation architecture was changed in this stability release.
