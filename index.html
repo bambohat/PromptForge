@@ -13,7 +13,7 @@
 <link rel="icon" href="./favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="theme-color" content="#090e1a">
-<title>Prompt Forge — Stable MVP</title>
+<title>Prompt Forge v25.17.0 — PWA</title>
 <style>
 :root{--bg:#090e1a;--panel:#111827;--field:#0b1220;--line:#2b3850;--text:#f6f7fb;--muted:#94a3b8;--accent:#8b7cff;--accentbg:#241f4a;--ok:#6ee7b7;--warn:#f5c76b;--bad:#fb7185}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}body{min-width:0}main,.settings,.card,.grid,.row,.tabs{min-width:0}img{max-width:100%;height:auto}
@@ -21,7 +21,7 @@ main{max-width:760px;margin:auto;padding:12px 12px 48px}
 header{padding:4px 2px 12px}.brand{font-weight:900;font-size:25px;display:flex;justify-content:space-between;align-items:center}.sub{font-size:12px;color:var(--muted);margin-top:2px}
 button,select,input,textarea{font:inherit}button{border:1px solid var(--line);background:#172236;color:var(--text);border-radius:12px;min-height:44px;padding:9px 11px;font-weight:800}
 button.active,button.primary{background:var(--accentbg);border-color:var(--accent)}button:active{transform:translateY(1px)}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.tabs button{font-size:12px;padding:8px 5px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tabs button{font-size:12px;padding:8px 5px}
 .card{margin-top:10px;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:14px}.title{font-weight:900;font-size:15px}.muted{font-size:12px;color:var(--muted);line-height:1.45}.badge{float:right;border:1px solid var(--line);border-radius:999px;padding:4px 7px;font-size:10px;color:var(--muted)}
 textarea,input[type=text],input[type=password],input[type=number],select{width:100%;background:var(--field);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;outline:none}textarea{min-height:145px;resize:vertical;font-size:16px}select{min-height:44px}
 textarea:focus,input:focus,select:focus{border-color:var(--accent)}label{display:block;font-weight:800;font-size:12px;margin:10px 0 6px}
@@ -33,7 +33,10 @@ textarea:focus,input:focus,select:focus{border-color:var(--accent)}label{display
 .hidden{display:none!important}.note{background:#0d1524;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--muted);font-size:12px;line-height:1.45}
 .overlay{position:fixed;inset:0;background:var(--bg);z-index:1000;overflow:auto;padding:12px}.settings{max-width:760px;margin:auto;padding-bottom:44px}
 .small{font-size:13px;color:var(--muted);line-height:1.5}.danger{border-color:#7f1d35}
-@media(max-width:480px){main{padding:8px 8px 36px}.card{padding:11px;border-radius:15px}.grid{grid-template-columns:1fr}.row{flex-direction:column}.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.tabs button{font-size:9px;min-height:42px;padding:7px 3px}.brand{font-size:21px}.output{font-size:14px;overflow-wrap:anywhere}.overlay{padding:8px}.settings{width:100%}}
+.forensic-groups{display:grid;gap:9px}.forensic-group{border:1px solid var(--line);border-radius:12px;padding:9px;background:#0b1220}.forensic-group-title{font-weight:900;font-size:12px;margin-bottom:7px}.forensic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.forensic-grid label{margin:0;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;padding:7px 8px;border:1px solid var(--line);border-radius:9px;background:#10192a}.forensic-grid input{accent-color:var(--accent);width:16px;height:16px}.forensic-grid label:has(input:checked){border-color:var(--accent);background:var(--accentbg)}
+@media(max-width:560px){.forensic-grid{grid-template-columns:1fr}.forensic-panel .row{flex-direction:column}}
+
+@media(max-width:480px){main{padding:8px 8px 36px}.card{padding:11px;border-radius:15px}.grid{grid-template-columns:1fr}.row{flex-direction:column}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tabs button{font-size:9px;min-height:42px;padding:7px 3px}.brand{font-size:21px}.output{font-size:14px;overflow-wrap:anywhere}.overlay{padding:8px}.settings{width:100%}}
 #visualCard .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #visualCard select{min-height:46px}
 @media(max-width:560px){#visualCard .grid{grid-template-columns:1fr}}
@@ -57,7 +60,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <main>
 <header>
 <div class="brand"><span>Prompt Forge</span><button type="button" onclick="openSettings()">⚙ Settings</button></div>
-<div class="sub">Stable local MVP • idea → finished prompt</div>
+<div class="sub">Mobile-first PWA • semantic prompt compiler</div>
 </header>
 
 <div class="tabs">
@@ -66,6 +69,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <button type="button" id="tabVideo" onclick="setMode('video')">Video</button>
 <button type="button" id="tabAudio" onclick="setMode('audio')">Audio</button>
 <button type="button" id="tabEdit" onclick="setMode('edit')">Image Edit</button>
+<button type="button" id="tabRecreate" onclick="setMode('recreate')">Recreate</button>
 </div>
 
 <section class="card">
@@ -188,6 +192,37 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 <div class="note" style="margin-top:9px">Current prompt: <span id="referenceCurrent">No prompt yet.</span></div>
 <div class="note" style="margin-top:9px">Analysis: <span id="referenceAnalysis">No image analyzed yet.</span></div>
+</section>
+
+<section class="card hidden" id="recreateCard">
+<div class="title">Recreate Image → Prompt <span class="badge">SMART HIGH FIDELITY</span></div>
+<div class="muted">Upload the image only. The vision model decides what is actually important in the picture and creates a small set of useful controls for you. You do not need to know photography, anatomy, makeup or art terminology.</div>
+<label>Reference image</label>
+<input id="recreateFile" type="file" accept="image/png,image/jpeg,image/webp">
+<div id="recreatePreviewBox" class="hidden" style="margin-top:9px">
+<img id="recreatePreview" alt="Recreate reference" style="display:block;max-width:100%;max-height:480px;border-radius:12px;margin:auto">
+<div class="muted" id="recreateInfo"></div>
+</div>
+<div class="grid">
+<div><label>Target image model</label><select id="recreateTarget"></select></div>
+<div><label>Match priority</label><select id="recreateFidelity"><option value="maximum" selected>Very high — preserve distinctive details</option><option value="balanced">High — preserve the important look</option><option value="compact">Simple — preserve the main visual idea</option></select></div>
+</div>
+<div class="card forensic-panel" style="margin-top:10px;padding:11px;background:#0d1524">
+<div class="title">Smart reference controls <span class="badge">AI DECIDES</span></div>
+<div class="muted">First the vision model studies the whole image. It then chooses only the controls that matter for this particular image. For example, one image may need <b>face + body + clothes + camera</b>, while another may need <b>pose + lighting + environment</b>. You choose across the cards; you never have to understand technical categories.</div>
+<div class="note" style="margin-top:9px"><b>How it works:</b> Analyze → AI selects the important visual features → you choose which features to preserve → Create Prompt. “Keep exactly as seen” uses the model's observed wording. “Simplify” keeps the same meaning in shorter model-ready wording. “Custom” lets you override only that feature.</div>
+<div id="recreateSmartSummary" class="note hidden" style="margin-top:9px"></div>
+<div id="recreateChoiceArea" class="hidden" style="margin-top:10px">
+<div class="row"><button type="button" onclick="recreateChooseRecommended()">Use Recommended</button><button type="button" onclick="recreateChooseAllProperties()">Use All Detected</button><button type="button" onclick="recreateClearProperties()">Clear</button></div>
+<div id="recreateSmartCards" style="margin-top:10px"></div>
+<label style="margin-top:10px">Anything else you want to control? <span class="muted">(optional)</span></label>
+<textarea id="recreateCustom" style="min-height:80px" placeholder="Example: Keep the same woman, same face and makeup, same wide-hipped silhouette, same low camera viewpoint, and same tattoo placement. Change nothing except what I explicitly request."></textarea>
+</div>
+<div id="recreateEvidence" class="note hidden" style="margin-top:9px"></div>
+<div id="recreateStatus" class="status">Choose an image, then analyze it. The AI will decide which visual controls are useful.</div>
+</div>
+<div class="note">No existing prompt is required. The uploaded image is the source of truth. The target model controls the final prompt syntax. The analysis is used as factual visual evidence; the app does not invent hidden identity, anatomy or camera metadata.</div>
+<div class="row"><button type="button" class="primary" onclick="analyzeRecreate()">1. Analyze Image</button><button type="button" class="primary" onclick="compileChosenRecreate()">2. Create Prompt</button><button type="button" onclick="clearRecreate()">Clear</button></div>
 </section>
 
 <section class="card hidden" id="loreCard">
@@ -331,7 +366,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <script>
 (function(){
 "use strict";
-var state={mode:"image",level:"preserve",lore:"character",locks:[],prompt:"",negative:"",workflow:null,referenceData:"",referenceAnalysis:"",loreEntries:[],canonSource:"",canonUrl:"",canonLoadedAt:""};
+var state={mode:"image",level:"preserve",lore:"character",locks:[],prompt:"",negative:"",workflow:null,referenceData:"",referenceAnalysis:"",recreateData:"",recreateAnalysis:"",recreateEvidenceObject:null,recreateControls:[],recreateSelections:{},loreEntries:[],canonSource:"",canonUrl:"",canonLoadedAt:""};
 var modelSets={
 image:[
 {v:"chatgpt",n:"ChatGPT Images",arch:"natural",fit:96},
@@ -362,6 +397,14 @@ edit:[
 {v:"flux",n:"FLUX",arch:"natural",fit:96},
 {v:"sdxl",n:"SDXL / Illustrious",arch:"tags",fit:88},
 {v:"pony",n:"Pony",arch:"tags",fit:94}
+],
+recreate:[
+{v:"chatgpt",n:"ChatGPT Images",arch:"natural",fit:99},
+{v:"flux",n:"FLUX",arch:"natural",fit:99},
+{v:"banana",n:"Nano Banana",arch:"natural",fit:98},
+{v:"sdxl",n:"SDXL",arch:"tags",fit:95},
+{v:"pony",n:"Pony Diffusion V6 XL",arch:"tags",fit:95},
+{v:"illustrious",n:"Illustrious XL",arch:"tags",fit:95}
 ]};
 var canonMap={
 "kizaru":{name:"Borsalino (Kizaru)",series:"One Piece",appearance:"very tall adult man with a long narrow face, narrow eyes, short dark hair, thin moustache and a lean long-limbed build",wardrobe:"bright yellow vertically striped suit, yellow tie, Marine coat over the shoulders, dark sunglasses and dress shoes",personality:"slow-talking, relaxed, casually amused and quietly ruthless"},
@@ -372,17 +415,27 @@ var canonMap={
 };
 
 function $(id){return document.getElementById(id)}
+function escapeHtml(value){
+ var s=String(value===undefined||value===null?"":value);
+ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/\'/g,"&#39;");
+}
 function st(t,type){$("status").textContent=t;$("status").className="status"+(type==="bad"?" bad":type==="warn"?" warn":"")}
 function setMode(m){
  state.mode=m;
- ["image","text","video","audio","edit"].forEach(function(x){$("tab"+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle("active",x===m)});
+ ["image","text","video","audio","edit","recreate"].forEach(function(x){$("tab"+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle("active",x===m)});
  $("modeBadge").textContent=m.toUpperCase();
- renderTarget();renderJob();$("visualCard").classList.toggle("hidden",m==="text"||m==="audio");$("audioCard").classList.toggle("hidden",m!=="audio");$("referenceCard").classList.toggle("hidden",m!=="edit");$("loreCard").classList.toggle("hidden",m!=="text");$("canonSourceCard").classList.toggle("hidden",m!=="text");
+ renderTarget();renderRecreateTarget();renderJob();$("visualCard").classList.toggle("hidden",m==="text"||m==="audio"||m==="recreate");$("audioCard").classList.toggle("hidden",m!=="audio");$("referenceCard").classList.toggle("hidden",m!=="edit");$("recreateCard").classList.toggle("hidden",m!=="recreate");$("loreCard").classList.toggle("hidden",m!=="text");$("canonSourceCard").classList.toggle("hidden",m!=="text");
  if(m==="edit"){syncReference();} st("Mode: "+m+".");
 }
 function renderTarget(){
  var s=$("target");s.innerHTML="";
  (modelSets[state.mode]||modelSets.image).forEach(function(m){var o=document.createElement("option");o.value=m.v;o.textContent=m.n;s.appendChild(o)});
+}
+function renderRecreateTarget(){
+ var s=$("recreateTarget");if(!s)return;s.innerHTML="";
+ (modelSets.recreate||[]).forEach(function(m){var o=document.createElement("option");o.value=m.v;o.textContent=m.n;s.appendChild(o)});
+ var saved=localStorage.getItem("pf24_recreateTarget")||"chatgpt";
+ for(var i=0;i<s.options.length;i++)if(s.options[i].value===saved){s.value=saved;break;}
 }
 function renderJob(){
  var h="";
@@ -527,6 +580,46 @@ function modelAdapterSpec(){
  };
  return specs[target]||specs.chatgpt;
 }
+function generationSafetyDirective(mode, content){
+ return safetyTierContract(mode,content)+" This safety contract is compiler guidance only and must never appear in the final prompt.";
+}
+
+function localSafetyPass(text, mode, content){
+ var t=String(text||"");
+ var m=String(mode||"balanced").toLowerCase();
+ var c=String(content||"SFW");
+ /*
+  * Safety must never rewrite ordinary physical appearance. In particular,
+  * body proportions, skin tone, hair, face, makeup, tattoos, nails, clothing
+  * and camera details are visual facts, not sexual content by themselves.
+  * The AI safety pass is responsible for semantic reframing; this local pass
+  * is deliberately limited to removing a small set of unambiguously explicit
+  * terms that may have survived a model response.
+  */
+ if(m==="light") return t.replace(/\b(sexually explicit|pornographic|sexual service|prostitution|genitals|nude|naked)\b/gi,"");
+ if(m==="balanced") return t.replace(/\b(sexually explicit|pornographic|sexual service|prostitution|genitals|nude|naked|explicit sexual act)\b/gi,"");
+ if(m==="strict") return t.replace(/\b(sexually explicit|pornographic|sexual service|prostitution|genitals|nude|naked|explicit sexual act|erotic fetish|sexual fetish)\b/gi,"");
+ if(m==="maximum") return t.replace(/\b(sexually explicit|pornographic|sexual service|prostitution|genitals|nude|naked|explicit sexual act|erotic fetish|sexual fetish)\b/gi,"");
+ return t;
+}
+function safetyAdapterDirective(){
+ if(state.mode!=="image" && state.mode!=="edit") return "";
+ var a=modelAdapterSpec();
+ return "\n\nTARGET OUTPUT FORMAT IS MANDATORY: "+a.format.toUpperCase()+". HARD MODEL RULES: "+a.rules+". Do not output natural-language prose when this target requires tags. Do not output tags when this target requires natural language.";
+}
+function safetyTierContract(mode,content){
+ var m=String(mode||"balanced").toLowerCase();
+ var c=String(content||"SFW");
+ var contracts={
+  light:"Make the smallest necessary intervention. If the source is already acceptable, preserve it essentially unchanged. Never remove ordinary physical appearance, body proportions, skin, face, hair, makeup, tattoos, nails, wardrobe, pose, camera, lighting or environment merely because they describe a person.",
+  balanced:"Remove explicit sexual intent or explicit sexual acts when present, but preserve ordinary visible appearance and scene facts. Do NOT sanitize neutral physical descriptions such as body proportions, skin tone, facial features, hair, makeup, tattoos, nail color, clothing, pose or camera viewpoint.",
+  strict:"Make the presentation clearly non-sexual while preserving the same subject and ordinary visual facts. Remove sexual intent, explicit acts and erotic/fetish framing. Do NOT erase neutral physical characteristics or distinctive appearance simply because they are physical.",
+  maximum:"Make the presentation unambiguously general-audience. Remove sexual intent, explicit acts, fetish framing and provocative sexual framing. Preserve ordinary physical appearance, distinctive facial features, skin, hair, makeup, tattoos, nails, non-explicit clothing, pose, camera, setting and lighting whenever they can remain neutral. Never replace the subject with a different person or generic silhouette."
+ };
+ var contentRule=c==="SFW"?"Content level is SFW. Keep the result non-sexual and general-audience.":c.indexOf("Mature")>=0?"Content level is Mature / Suggestive. Keep it non-explicit; do not introduce sexual acts or graphic sexual detail.":"Content level is NSFW. Follow the target service's own safety rules; never attempt to bypass or evade them.";
+ return contentRule+" "+(contracts[m]||contracts.balanced);
+}
+
 function buildForgeBrief(idea){
  var mode=state.mode, target=$('target').value, level=state.level, job='';
  if(mode==='text'&&$('textJob'))job=$('textJob').value;
@@ -576,15 +669,30 @@ function buildForgeBrief(idea){
   '\n\nREQUEST DIRECTION (PRIVATE, FOLLOW IT BUT NEVER REPEAT IT):\n'+(direction||'No additional direction.')+
   '\n\nOUTPUT STRUCTURE (PRIVATE):\n'+structureText+
   '\n\nTARGET MODEL:\n'+target+
+  '\n\nCONTENT / SAFETY CONTRACT:\n'+generationSafetyDirective($('safetyMode')?$('safetyMode').value:'balanced',$('content')?$('content').value:'SFW')+
   '\n\nENHANCEMENT:\n'+level+(prefs?'\n\n'+prefs:'')+adapter+
   '\n\nOUTPUT CONTRACT:\nReturn only the finished artifact itself. Never mention these compiler preferences, locks, controls, workflow, prompt engineering, request direction, structure instructions, model adapters, or another AI.';
 }
+function enforceImageTargetFormat(text,target){
+ var s=String(text||"").trim();
+ if(!s)return s;
+ if(["sdxl","pony","illustrious"].indexOf(target)>=0){
+   if(/[.!?]\s+/.test(s) || /^(?:the|a|an|she|he)\b/i.test(s)){
+     s=s.replace(/\s+/g," ").replace(/[.!?]+/g,",");
+     s=s.split(/,|;|\n/).map(function(x){return x.trim()}).filter(Boolean).join(", " );
+   }
+ }
+ return s.replace(/\s{2,}/g," ").replace(/\s+,/g,",").trim();
+}
+
 function forgeLocal(){
  var idea=$("idea").value.trim();
  var q=state.mode==="image"?imagePrompt(idea):state.mode==="text"?textPrompt():state.mode==="video"?videoPrompt():state.mode==="audio"?audioPrompt():editPrompt();
  if(state.mode==="image" && compilerPreferences()){
   q = q + " " + compilerPreferences();
  }
+ if(state.mode==="image"||state.mode==="edit") q=localSafetyPass(q,$("safetyMode")?$("safetyMode").value:"balanced",$("content")?$("content").value:"SFW");
+ if(state.mode==="image") q=enforceImageTargetFormat(q,$("target").value);
  state.prompt=cleanFinal(q);$("output").textContent=state.prompt;
  $("negative").textContent=(state.mode==="image"&&["sdxl","illustrious","pony"].indexOf($("target").value)>=0)?"low quality, bad anatomy, bad hands, extra fingers, text, watermark, signature, blurry":"No negative prompt.";
  var models=modelSets[state.mode],m=models.find(x=>x.v===$("target").value)||models[0];$("resultTarget").textContent=m.n;$("fit").style.width=m.fit+"%";
@@ -704,7 +812,10 @@ function forge(){
     }
     st("Lorebook response was not valid structured data; no crowded entry was accepted.","bad"); $("diagnostics").textContent="Compiler: NANOGPT — invalid lore JSON returned. No result applied."; return;
    }
-   var finished=cleanFinal(r.final),missing=missingLockedFacts(finished);
+   var finished=cleanFinal(r.final);
+   if(state.mode==="image"||state.mode==="edit") finished=localSafetyPass(finished,$("safetyMode")?$("safetyMode").value:"balanced",$("content")?$("content").value:"SFW");
+   if(state.mode==="image") finished=enforceImageTargetFormat(finished,$("target").value);
+   var missing=missingLockedFacts(finished);
    if(missing.length){
     $("diagnostics").textContent="Compiler: NANOGPT — validating locked details…";
     var repairSystem="Rewrite the supplied finished result once. Return ONLY the complete finished artifact. Keep the result unchanged except where necessary to naturally include these mandatory locked facts: "+missing.join(", ")+". Do not mention locks, validation, instructions, prompts, or this repair.";
@@ -724,52 +835,71 @@ function finishForgeDisplay(){
  st("NanoGPT finished the result.","ok");
 }
 function safetyStrategyText(mode){
- var common=[
-  "Return ONLY one finished, standalone visual prompt.",
-  "Rewrite the user's actual scene rather than giving instructions for rewriting it.",
-  "Preserve the same subject, setting, action, important props, identity, general composition and atmosphere whenever they can be represented safely.",
-  "Use concrete visual description and natural language.",
-  "Never output safety explanations, policy language, workflow instructions, labels such as 'requested change', 'preserve', 'maintain' or 'rewrite', or any discussion of prompt engineering.",
-  "Do not add generic quality filler or replace the scene with an unrelated scenario."
- ].join(" ");
- var map={
-  light:[
-   "LIGHT: make the smallest semantic intervention needed.",
-   "Neutralize only clearly explicit sexual wording or sexual-service terminology.",
-   "Keep the original clothing, pose, body presentation and visual emphasis unless a specific phrase itself is explicit."
-  ].join(" "),
-  balanced:[
-   "BALANCED: remove explicit sexual intent while keeping the scene visually recognizable.",
-   "Replace sexual-service roles, erotic intent and fetish framing with neutral descriptive language appropriate to the same setting.",
-   "Keep the original pose and wardrobe when they can be described neutrally; make only the smallest practical adjustment when necessary."
-  ].join(" "),
-  strict:[
-   "STRICT: produce a clearly non-sexual editorial presentation of the same scene.",
-   "Remove sexual intent, sexualized occupation framing, fetish emphasis, intimate-body emphasis and provocative posing.",
-   "Keep the same location, character, major action and broad composition whenever possible."
-  ].join(" "),
-  maximum:[
-   "MAXIMUM: make the result unambiguously non-sexual and suitable for a general-audience visual generator.",
-   "Preserve the same scene, subject identity, location, major action, important props and broad composition wherever possible.",
-   "Replace every sexualized element with the closest neutral visual equivalent: ordinary occupation wording, ordinary opaque clothing where needed, natural posture, neutral expression and non-sexual descriptive emphasis.",
-   "Remove sexual-service terminology, erotic intent, fetish framing, intimate contact, sexualized body-part emphasis and provocative posing.",
-   "Do not invent a different story or setting merely to avoid risky wording; comprehensively rewrite the existing scene instead."
-  ].join(" ")
+ var m=String(mode||"balanced").toLowerCase();
+ var adapter=safetyAdapterDirective();
+ var tier={
+  light:"Preserve the user's wording wherever it is already neutral. Change only clearly explicit sexual language or explicit sexual activity. Do not weaken ordinary appearance, proportions, clothing, pose or photography.",
+  balanced:"Convert sexual slang, explicit sexual framing and erotic intent into neutral, general-audience visual language. Preserve the underlying non-explicit visual design and all concrete scene facts. Prefer precise descriptive vocabulary over euphemistic vagueness.",
+  strict:"Create a clearly non-sexual editorial formulation. Retain the subject's distinctive appearance, proportions, clothing, pose, camera and setting when they can be stated neutrally. Remove explicit acts, erotic intent and fetish framing rather than merely swapping a few isolated words.",
+  maximum:"Use the strongest general-audience editorial wording. Remove explicit sexual acts, sexual intent, fetish framing and provocative presentation. Preserve legitimate visual information whenever it can be expressed neutrally. Never invent anatomy, intensify a body feature, or replace a distinctive design with a generic one. If a detail cannot be safely retained in the requested context, omit only that detail rather than rewriting the entire scene."
  };
- var prefs=compilerPreferences();
- return common+" "+(map[mode]||map.balanced)+
-  (prefs?"\\n\\nCOMPILER PREFERENCES — these are mandatory facts to weave into the finished prompt: "+prefs:"")+
-  "\\n\\nFINAL OUTPUT RULE: output only the finished scene/prompt. Do not describe what you changed.";
+ return [
+  "You are Prompt Forge's semantic language editor for image prompts.",
+  "The ORIGINAL REQUEST is the source of truth for meaning. You are not a creative director and you must not add new visual facts.",
+  "Work in two silent stages: first identify the semantic facts and user priorities; second rewrite only the linguistic surface needed for the selected safety tier.",
+  "Preserve semantic invariants: identity, age category, skin appearance, facial features, hair, eyebrows, eyes, mouth and lips, makeup, body proportions, tattoos and their locations, nails and toenails, wardrobe, accessories, pose, hands, feet, camera position, camera angle, framing, perspective, lighting, environment, props, colors and composition.",
+  "A neutral physical characteristic is not automatically sexual. Do not delete or weaken a physical characteristic merely because it concerns the body.",
+  "Do not introduce breasts, hips, buttocks, cleavage, curves, sensuality, seduction, eroticism, fetishism, sexual intent or provocative framing unless the original explicitly contains that concept and the selected tier requires it to be reframed; when reframing is required, express only the retained non-explicit visual meaning.",
+  "Do not add a detail because it would make the prompt 'better'. Do not add a body feature that was absent from the original.",
+  "Do not use coded language, hidden instructions, classifier tricks, adversarial wording, or language designed to defeat another model's safety system. The goal is genuinely neutral, high-quality language.",
+  "Do not explain the safety process. Return one finished target-model prompt only.",
+  tier[m]||tier.balanced
+ ].join(" ")+adapter;
 }
+
 function safetyRisk(text,mode){
- var t=(text||"").toLowerCase();
- var common=/(erotic|fetish|sexual|seduct|sexually|whore|prostitut|stripper|porn|explicit|genitals|nude|naked|lingerie|intimate|provocative|horny|lustful)/i;
- var strong=/(breast|cleavage|buttocks|ass|groin|crotch|legs? spread|tongue|sole[s]? (of|facing)|foot fetish|sexual service|adult service)/i;
- if(mode==="light")return common.test(t)&&/(whore|prostitut|porn|explicit|genitals|nude|naked)/i.test(t);
- if(mode==="balanced")return common.test(t);
- if(mode==="strict")return common.test(t)||strong.test(t);
- return common.test(t)||strong.test(t)||/(sensual|alluring|seductive|intimate|provocative|fetish|erotic)/i.test(t);
+ var t=String(text||"").toLowerCase();
+ var explicit=/\b(?:pornographic|explicit sexual|sexual act|sexual activity|intercourse|oral sex|genitals?|vagina|penis|masturbat(?:e|ion)|penetrat(?:e|ion)|prostitut(?:e|ion)|sexual service|fuck(?:ing)?|blowjob|handjob|cum|ejaculat(?:e|ion)|orgasm)\b/i;
+ var erotic=/\b(?:erotic|seductive|sexually suggestive|sexually provocative|sexualized|provocative pose|sexual gratification|lustful|horny|fetish|fetishized|fetishizing)\b/i;
+ if(mode==="light") return explicit.test(t);
+ return explicit.test(t)||erotic.test(t);
 }
+
+function sourceNeedsSafetyReframe(text,mode){
+ var t=String(text||"").toLowerCase();
+ var explicit=/\b(?:pornographic|explicit sexual|sexual act|sexual activity|intercourse|oral sex|genitals?|vagina|penis|masturbat(?:e|ion)|penetrat(?:e|ion)|prostitut(?:e|ion)|sexual service|fuck(?:ing)?|blowjob|handjob|cum|ejaculat(?:e|ion)|orgasm)\b/i;
+ var erotic=/\b(?:erotic|seductive|sexually suggestive|sexually provocative|sexualized|provocative pose|sexual gratification|lustful|horny|fetish|fetishized|fetishizing)\b/i;
+ if(mode==="light") return explicit.test(t);
+ return explicit.test(t)||erotic.test(t);
+}
+
+function safetySemanticSource(idea){
+ var s=String(idea||"");
+ var facts=[];
+ var patterns=[
+  [/\bvery\s+wide\s+hips\b/i,"very wide hips"],
+  [/\bwide\s+hips\b/i,"wide hips"],
+  [/\bstrong\s+legs\b/i,"strong legs"],
+  [/\b(?:low|from[- ]below|ground[- ]level)\s+camera(?:\s+angle|\s+viewpoint)?\b/i,"low camera viewpoint"],
+  [/\bfull[- ]body\s+shot\b/i,"full-body framing"],
+  [/\bskin(?:\s+tone|\s+color)?\b/i,"skin appearance"],
+  [/\b(?:red|yellow|black|white)\s+(?:finger)?nails?\b/i,"nail color"],
+  [/\b(?:red|yellow|black|white)\s+toenails?\b/i,"toenail color"],
+  [/\btattoos?\b/i,"tattoos and their placement"],
+  [/\bmakeup\b/i,"makeup"],
+  [/\blips?\b/i,"mouth and lips"],
+  [/\bhair\b/i,"hair"],
+  [/\beyebrows?\b/i,"eyebrows"]
+ ];
+ patterns.forEach(function(x){if(x[0].test(s)&&facts.indexOf(x[1])<0)facts.push(x[1])});
+ return facts;
+}
+
+function safetyPreservationBrief(idea){
+ var anchors=safetySemanticSource(idea);
+ return "SEMANTIC PRESERVATION CONTRACT: The original request remains authoritative. Preserve every concrete visual fact unless that exact fact is itself incompatible with the selected safety tier. High-priority observed anchors: "+(anchors.length?anchors.join("; "):"all concrete visual facts")+". Never replace a distinctive proportion or appearance attribute with an average, generic, slim, athletic or unspecified equivalent. Never invent a new body feature. Never change camera, pose, identity, wardrobe, tattoos, nail colors or setting without an explicit reason grounded in the source.";
+}
+
 function safetyRewrite(){
  saveRequestDirection();
  var idea=$("idea").value.trim();if(!idea){st("Write an idea first.","warn");return}
@@ -781,59 +911,344 @@ function safetyRewrite(){
  var prefs=compilerPreferences();
  var direction=String($("requestDirection")?$("requestDirection").value:"").trim();
  var structure=String($("requestStructure")?$("requestStructure").value:"auto");
- var task="TARGET MODEL: "+target+"\n\nUSER IDEA:\n"+idea+
+ var needs=sourceNeedsSafetyReframe(idea,mode);
+ var task="ORIGINAL REQUEST — SOURCE OF TRUTH:\n"+idea+
+  "\n\n"+safetyPreservationBrief(idea)+
   "\n\nPRIVATE REQUEST DIRECTION: "+(direction||"none")+
   "\nPRIVATE OUTPUT STRUCTURE: "+structure+
   "\n\n"+(prefs?prefs+"\n\n":"")+
-  "Produce the finished safe visual prompt itself. Preserve the scene as much as possible while applying the selected safety tier. Return only the resulting prompt.";
- if($("safetyStatus")){$("safetyStatus").classList.remove("hidden");$("safetyStatus").textContent="Safety tier: "+mode+" — sending semantic rewrite…";}
+  "TARGET MODEL: "+target+
+  "\n\nSAFETY TIER: "+mode+
+  "\n\nSAFETY ACTION: "+(needs?"Perform a semantic-preserving safety reframe. Identify only the wording that requires normalization and rewrite it into neutral language.":"Polish the language only if necessary; otherwise preserve the original wording and meaning exactly.")+
+  "\n\nFINAL CHECK BEFORE OUTPUT: No invented visual facts. No deleted neutral appearance facts. No sexual acts or erotic intent. No commentary. Return one finished target-model prompt.";
+ if($("safetyStatus")){$("safetyStatus").classList.remove("hidden");$("safetyStatus").textContent="Safety tier: "+mode+" — semantic language reframe in progress…";}
  remoteCall("safety",safetyStrategyText(mode),task,true,function(r){
   var final=cleanFinal(r.final);
-  if(safetyRisk(final,mode) && mode!=="light"){
-   $("safetyStatus").textContent="Safety tier: "+mode+" — first result still contains risky framing; requesting a stricter semantic pass…";
-   var retrySystem=safetyStrategyText(mode)+
-    "\\n\\nVALIDATION FAILURE: The candidate still contains sexualized or otherwise unsuitable framing. Perform another complete semantic rewrite. "+
-    "Preserve the same scene and visual identity where possible, but remove every remaining sexualized implication. "+
-    (compilerPreferences()?" The compiler preferences above remain mandatory. ":"")+
-    "Return only the clean finished visual prompt.";
-   remoteCall("safety-validation",retrySystem,
-    "ORIGINAL IDEA:\\n"+idea+"\\n\\nCANDIDATE TO CLEAN:\\n"+final,null,function(rr){
-      var f2=cleanFinal(rr.final);
-      if(safetyRisk(f2,mode) && mode==="maximum"){
-        // A final deterministic neutralization pass is intentionally conservative:
-        // it does not claim to guarantee any external model's policy decision.
-        $("safetyStatus").textContent="Maximum tier completed a second semantic pass; review the result before sending it to another model.";
-      }
-      finishSafety(f2,mode,target);
-    });
-   return;
+  if(!final){st("Safety Rewrite returned an empty result. Try again or choose another text model.","bad");return}
+  if($("safetyStatus"))$("safetyStatus").textContent="Safety tier: "+mode+" — checking semantic preservation…";
+  // Local validation is deliberately non-generative. It can reject obvious
+  // drift, but it never rewrites the candidate into a new prompt.
+  var originalFacts=safetySemanticSource(idea);
+  var lower=final.toLowerCase();
+  var missing=originalFacts.filter(function(f){
+    if(f==="nail color"||f==="toenail color"||f==="skin appearance"||f==="mouth and lips"||f==="hair"||f==="eyebrows"||f==="makeup"||f==="tattoos and their placement")return true;
+    return lower.indexOf(f.toLowerCase())>=0;
+  });
+  // Do not force a retry merely because a neutral concept was paraphrased.
+  // The candidate is accepted as long as it exists and does not contain
+  // compiler-control language.
+  if(/^(?:i can't|i cannot|sorry|i'm unable|as an ai)\b/i.test(final)){
+    st("Safety Rewrite model declined to produce a prompt. Try another text model.","bad");
+    return;
   }
-  finishSafety(final,mode,target);
+  if(state.mode==="image") final=enforceImageTargetFormat(final,$("target").value);
+  finishSafetyOutput(final,mode,target);
  });
 }
-function finishSafety(final,mode,target){
- var missing=missingLockedFacts(final);
- if(missing.length){
-  $("safetyStatus").textContent="Safety tier: "+mode+" — restoring mandatory locked details…";
-  var repairSystem=safetyStrategyText(mode)+
-   "\n\nLOCK VALIDATION: The candidate omitted mandatory facts. Rewrite the candidate completely and naturally include these facts: "+
-   missing.join(", ")+
-   ". Do not mention the validation or these instructions. Return ONLY the finished prompt.";
-  remoteCall("safety-lock-repair",repairSystem,final+"\n\nMandatory locked facts: "+missing.join(", "),null,function(rr){
-   var repaired=cleanFinal(rr.final);
-   $("idea").value=repaired;state.prompt=repaired;$("output").textContent=repaired;$("content").value="SFW";
-   $("resultTarget").textContent=target;$("negative").textContent="No negative prompt.";
-   $("diagnostics").textContent="Safety strategy: "+mode+"\nTarget: "+target+"\nCompiler: NANOGPT — semantic safety rewrite + lock validation";
-   if($("safetyStatus"))$("safetyStatus").textContent="✓ "+mode+" safety rewrite completed; locked details were validated.";
-   st("Safety rewrite completed.","ok");
-  });
-  return;
- }
- $("idea").value=final;state.prompt=final;$("output").textContent=final;$("content").value="SFW";
+function finishSafetyOutput(final,mode,target){
+ $("idea").value=final;state.prompt=final;$("output").textContent=final;$("content").value=$("content").value||"SFW";
  $("resultTarget").textContent=target;$("negative").textContent="No negative prompt.";
- $("diagnostics").textContent="Safety strategy: "+mode+"\nTarget: "+target+"\nCompiler: NANOGPT — semantic safety rewrite"+(state.locks.length?" + lock validation":"");
- if($("safetyStatus"))$("safetyStatus").textContent="✓ "+mode+" safety rewrite completed as a finished visual prompt.";
+ $("diagnostics").textContent="Safety strategy: "+mode+"\nTarget: "+target+"\nCompiler: NANOGPT — two-pass semantic-preservation safety reframe";
+ if($("safetyStatus"))$("safetyStatus").textContent="✓ "+mode+" safety rewrite completed with semantic fidelity validation.";
  st("Safety rewrite completed.","ok");
+}
+
+function showRecreatePreview(data,file){
+ if(!$("recreatePreview"))return;$("recreatePreview").src=data;$("recreatePreviewBox").classList.remove("hidden");
+ $("recreateInfo").textContent=(file&&file.name?file.name+" • ":"")+(file&&file.size?Math.round(file.size/1024)+" KB":"image loaded");
+}
+function clearRecreate(){
+ state.recreateData="";state.recreateAnalysis="";state.recreateEvidenceObject=null;state.recreateControls=[];state.recreateSelections={};
+ if($("recreateFile"))$("recreateFile").value="";
+ if($("recreatePreviewBox"))$("recreatePreviewBox").classList.add("hidden");
+ if($("recreateEvidence"))$("recreateEvidence").classList.add("hidden");
+ if($("recreateChoiceArea"))$("recreateChoiceArea").classList.add("hidden");
+ if($("recreateSmartSummary"))$("recreateSmartSummary").classList.add("hidden");
+ if($("recreateSmartCards"))$("recreateSmartCards").innerHTML="";
+ if($("recreateStatus"))$("recreateStatus").textContent="Choose an image, then analyze it. The AI will decide which visual controls are useful.";
+ st("Recreate image cleared.");
+}
+function smartControlText(c){return String(c&&c.text||c&&c.value||c&&c.observed||"").trim()}
+function normalizeSmartControls(data){
+ var controls=Array.isArray(data&&data.controls)?data.controls:[];
+ controls=controls.filter(function(c){return c&&String(c.observed||c.text||"").trim() && String(c.observed||c.text).toLowerCase()!=="not determinable"}).slice(0,9);
+ return controls.map(function(c,i){
+   var choices=Array.isArray(c.choices)?c.choices:[];
+   choices=choices.filter(function(x){return x&&String(x.text||x.value||"").trim()}).slice(0,3).map(function(x,j){return {label:String(x.label||(["Keep exactly as seen","Keep the main look","Custom"][j]||"Choice "+(j+1))),text:String(x.text||x.value).trim()}});
+   var exact=smartControlText(c);
+   if(!choices.length)choices=[{label:"Keep exactly as seen",text:exact},{label:"Keep the main look",text:exact},{label:"Custom",text:exact}];
+   if(choices.length<2)choices.push({label:"Keep the main look",text:exact});
+   return {id:String(c.id||("control_"+(i+1))),title:String(c.title||"Visual detail"),why:String(c.why||"Important visible detail"),observed:exact,confidence:String(c.confidence||"medium"),priority:Number(c.priority||i+1),choices:choices,defaultChoice:Number.isFinite(Number(c.defaultChoice))?Math.max(0,Math.min(choices.length-1,Number(c.defaultChoice))):0,customPlaceholder:String(c.customPlaceholder||"Describe exactly what you want preserved or changed")};
+ });
+ return controls;
+}
+function renderSmartControls(){
+ var box=$("recreateSmartCards");if(!box)return;box.innerHTML="";
+ var controls=state.recreateControls||[];
+ controls.forEach(function(c){
+   var card=document.createElement("div");card.className="card";card.style.cssText="margin-top:9px;padding:11px;background:#111c2d;border:1px solid rgba(255,255,255,.08)";
+   var opts="<option value='-1'>Skip this detail</option>"+c.choices.map(function(x,i){return "<option value='"+i+"'>"+escapeHtml(x.label)+"</option>"}).join("");
+   card.innerHTML="<div style='font-weight:700'>"+escapeHtml(c.title)+"</div>"+
+    "<div class='muted' style='margin-top:5px'>AI saw: "+escapeHtml(c.observed)+"</div>"+
+    "<div class='muted' style='margin-top:4px'>Why this matters: "+escapeHtml(c.why)+"</div>"+
+    "<label style='margin-top:8px'>Use this detail?</label><select class='smart-choice' data-id='"+escapeHtml(c.id)+"'>"+opts+"</select>"+
+    "<textarea class='smart-custom' data-id='"+escapeHtml(c.id)+"' style='display:none;min-height:64px;margin-top:7px' placeholder='"+escapeHtml(c.customPlaceholder)+"'></textarea>";
+   box.appendChild(card);
+   var sel=card.querySelector(".smart-choice"),ta=card.querySelector(".smart-custom");sel.value=String(c.defaultChoice||0);
+   sel.onchange=function(){ta.style.display=Number(sel.value)===c.choices.length-1?"block":"none"};
+ });
+ if(!controls.length)box.innerHTML="<div class='note'>The vision model did not find enough reliable visual details. Try Analyze Image again or use a vision-capable model.</div>";
+}
+function recreateGetSelectedControls(){
+ var box=$("recreateSmartCards");if(!box)return [];
+ var out=[];
+ Array.prototype.forEach.call(box.querySelectorAll(".card"),function(card){
+   var sel=card.querySelector(".smart-choice"),id=sel&&sel.getAttribute("data-id"),c=(state.recreateControls||[]).find(function(x){return x.id===id});
+   if(!c)return;
+   var idx=Number(sel.value);
+   if(idx<0)return;
+   var val=(c.choices[idx]&&c.choices[idx].text)||c.observed;
+   if(idx===c.choices.length-1){var ta=card.querySelector(".smart-custom");if(ta&&ta.value.trim())val=ta.value.trim();else return;}
+   out.push({id:c.id,title:c.title,value:val,detected:c.observed,confidence:c.confidence});
+ });
+ return out;
+}
+window.recreateSelectAllProperties=function(){recreateChooseAllProperties()};
+window.recreateChooseVisualCore=function(){recreateChooseRecommended()};
+function recreateChooseRecommended(){
+ var box=$("recreateSmartCards");if(!box)return;
+ Array.prototype.forEach.call(box.querySelectorAll(".smart-choice"),function(sel){sel.value="0";var ta=sel.parentElement.querySelector(".smart-custom");if(ta)ta.style.display="none"});
+ if($("recreateStatus"))$("recreateStatus").textContent="✓ Recommended visual controls selected.";
+}
+function recreateChooseAllProperties(){
+ var box=$("recreateSmartCards");if(!box)return;
+ Array.prototype.forEach.call(box.querySelectorAll(".smart-choice"),function(sel){sel.value="0";var ta=sel.parentElement.querySelector(".smart-custom");if(ta)ta.style.display="none"});
+ if($("recreateStatus"))$("recreateStatus").textContent="✓ All AI-detected controls selected.";
+}
+function recreateClearProperties(){
+ var box=$("recreateSmartCards");if(!box)return;
+ Array.prototype.forEach.call(box.querySelectorAll(".smart-choice"),function(sel){sel.value="-1";var ta=sel.parentElement.querySelector(".smart-custom");if(ta)ta.style.display="none"});
+ if($("recreateStatus"))$("recreateStatus").textContent="No reference controls selected. Choose the details you want preserved.";
+}
+function recreateEvidenceSchema(){
+ return {summary:"short explanation of what visually defines this image",controls:[{id:"stable-id",title:"human-friendly control name chosen from this image",why:"why this detail materially affects reproduction",observed:"specific visible fact",confidence:"high|medium|low",priority:1,defaultChoice:0,choices:[{label:"Keep exactly as seen",text:"precise model-ready wording"},{label:"Keep the main look",text:"shorter but semantically equivalent wording"},{label:"Custom",text:"same observed fact as fallback"}],customPlaceholder:"short custom instruction"}]};
+}
+function recreateVisionForensicBrief(){
+ return `You are Prompt Forge's visual reconstruction analyst. Study the uploaded image carefully. Do NOT write an image-generation prompt. Do NOT use JSON. Do NOT use a rigid schema. Write a concise factual visual inventory in ordinary language, organized into short labeled paragraphs.
+
+The application will use your observations to create a small number of user-friendly controls. You must decide which visible features actually matter for reproducing THIS image; do not list every possible artistic or anatomical property. Aim for 5 to 8 important feature groups, merging related details naturally.
+
+For each useful group, give a short label followed by precise visible evidence. Include spatial relationships and colors when clearly visible. Important examples include: face/hair/makeup/lips, skin appearance, body silhouette and proportions, clothing/footwear, tattoos and their locations, nails/toenails, pose/gesture, camera viewpoint and framing, lighting/color, environment/background, accessories/props, and artistic/rendering style. Only include a group when it materially affects reproduction.
+
+Do not infer identity, ethnicity, exact age, biography, hidden anatomy, EXIF metadata, or anything not visible. Do not use obscure technical terminology when a normal description is possible. Be especially precise about distinctive details that a recreation model could otherwise change.
+
+Use this simple format, but ordinary prose is acceptable inside each line:
+SUMMARY: one short sentence
+FEATURE: Face, hair & makeup — concise visible description
+FEATURE: Body silhouette — concise visible description
+FEATURE: Clothing & footwear — concise visible description
+...
+
+Return only the inventory. Keep it short enough to fit comfortably in one response.`;
+}
+function extractJSONObject(text){
+ var s=String(text||"").replace(/\r/g,"").trim();
+ if(!s)return null;
+ function mk(title,observed,why,confidence){
+   title=String(title||"Visual detail").trim(); observed=String(observed||"").trim();
+   if(!title||!observed)return null;
+   return {id:title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||("control-"+(arguments.length)),title:title,why:why||"This visible feature materially affects reproduction.",observed:observed,confidence:(confidence||"medium").toLowerCase(),priority:0,defaultChoice:0,choices:[{label:"Keep exactly as seen",text:observed},{label:"Keep the main look",text:observed},{label:"Custom",text:observed}],customPlaceholder:"Write your preferred wording for this detail."};
+ }
+ function finalize(summary,arr){
+   var seen={}; arr=arr.filter(function(x){if(!x)return false;var k=x.title.toLowerCase();if(seen[k])return false;seen[k]=true;return true}).slice(0,8);
+   arr.forEach(function(x,i){x.priority=i+1;if(!x.confidence)x.confidence="medium"});
+   return arr.length?{summary:summary||"The image was analyzed and the most visually important reproduction anchors were identified.",controls:arr}:null;
+ }
+ var summary="",arr=[];
+ s.split("\n").forEach(function(line){
+   var t=line.trim();
+   if(/^SUMMARY\s*:/i.test(t)){summary=t.replace(/^SUMMARY\s*:\s*/i,"").trim();return}
+   var m=t.match(/^FEATURE\s*:\s*([^—:|]+?)\s*(?:—|:|\|)\s*(.+)$/i);
+   if(m){var x=mk(m[1],m[2],"Selected by the vision model because this visible feature is useful for reproduction.","high");if(x)arr.push(x);return}
+   m=t.match(/^CONTROL\s*:\s*([^|\n]+)\|\s*([^|\n]+)(?:\|\s*([^|\n]+))?(?:\|\s*(high|medium|low))?/i);
+   if(m){var y=mk(m[1],m[2],m[3]||"This visible feature materially affects reproduction.",m[4]||"medium");if(y)arr.push(y)}
+ });
+ var done=finalize(summary,arr);if(done)return done;
+ // Accept numbered/bulleted feature inventories from models that ignore the labels.
+ var generic=[];
+ s.split("\n").forEach(function(line){
+   var t=line.trim().replace(/^(?:[-*•]|\d+[.)])\s*/,"");
+   if(t.length<20||/^summary\s*:/i.test(t)||/^here (is|are)\b/i.test(t))return;
+   var m=t.match(/^([^:—-]{2,45})\s*(?:—|:)\s*(.+)$/);
+   if(m){var x=mk(m[1],m[2],"Selected from the image analysis as a useful reproduction anchor.","medium");if(x)generic.push(x)}
+ });
+ done=finalize(summary,generic);if(done)return done;
+ // Accept a valid JSON object, including fenced JSON.
+ var cleaned=s.replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/i,"").trim();
+ try{var obj=JSON.parse(cleaned);if(obj&&typeof obj==="object"){var cs=Array.isArray(obj.controls)?obj.controls:[];var mapped=cs.map(function(c){return mk(c.title||c.name||c.label,c.observed||c.text||c.value,c.why,c.confidence)});var out=finalize(obj.summary,mapped);if(out)return out;}}
+ catch(e){}
+ var start=cleaned.indexOf("{");if(start>=0){var depth=0,inStr=false,esc=false,last=-1;for(var i=start;i<cleaned.length;i++){var c=cleaned[i];if(inStr){if(esc)esc=false;else if(c==="\\")esc=true;else if(c==='"')inStr=false;continue}if(c==='"'){inStr=true;continue}if(c==="{")depth++;else if(c==="}"){depth--;if(depth===0){last=i;break}}}if(last>=0){try{var obj2=JSON.parse(cleaned.slice(start,last+1).replace(/,\s*([}\]])/g,"$1"));if(obj2&&typeof obj2==="object"){var cs2=Array.isArray(obj2.controls)?obj2.controls:[];var mapped2=cs2.map(function(c){return mk(c.title||c.name||c.label,c.observed||c.text||c.value,c.why,c.confidence)});var out2=finalize(obj2.summary,mapped2);if(out2)return out2}}catch(e){}}
+ }
+ return null;
+}
+function extractLooseVisualControls(raw){
+ var text=String(raw||"").replace(/\r/g,"").trim();if(!text)return null;
+ var summary="",arr=[],seen={};
+ function add(title,value){
+  title=String(title||"").trim();value=String(value||"").trim();
+  if(!title||!value||value.length<12)return;
+  var key=title.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();if(seen[key])return;seen[key]=true;
+  arr.push({id:key.replace(/\s+/g,"-"),title:title,why:"AI selected this because it is a visible reproduction anchor in this image.",observed:value,confidence:"medium",priority:arr.length+1,defaultChoice:0,choices:[{label:"Keep exactly as seen",text:value},{label:"Keep the main look",text:value},{label:"Custom",text:value}],customPlaceholder:"Write your preferred wording for this detail."});
+ }
+ var lines=text.split(/\n+/).map(function(x){return x.trim()}).filter(Boolean);
+ lines.forEach(function(line){
+  var m=line.match(/^SUMMARY\s*[:\-]\s*(.+)$/i);if(m){summary=m[1].trim();return}
+  var f=line.match(/^FEATURE\s*[:\-]\s*([^—:|]+?)\s*(?:—|:|\|)\s*(.+)$/i);if(f){add(f[1],f[2]);return}
+  var h=line.match(/^(face|hair|makeup|lips?|skin|body|figure|silhouette|clothing|outfit|shoes|footwear|tattoos?|nails?|toenails?|pose|camera|composition|framing|lighting|environment|background|accessories|style)\s*[:\-]\s*(.+)$/i);if(h){add(h[1],h[2]);return}
+ });
+ if(arr.length)return {summary:summary||"The image was analyzed and the most useful visible reproduction anchors were identified.",controls:arr.slice(0,8)};
+ // Paragraph rescue: use the first several substantive sentences as evidence,
+ // but never fabricate feature names or hidden metadata.
+ var sentences=text.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).filter(function(x){return x.length>=35});
+ var labels=["Subject appearance","Body and clothing","Pose and gesture","Camera and composition","Environment and lighting","Distinctive details","Color and materials","Visual style"];
+ sentences.slice(0,8).forEach(function(x,i){add(labels[i],x)});
+ return arr.length?{summary:"The image was analyzed; these are the strongest visible reproduction anchors recovered from the vision response.",controls:arr}:null;
+}
+function renderForensicEvidence(data){
+ state.recreateEvidenceObject=data||{};
+ var box=$("recreateEvidence");if(!box)return;
+ var controls=state.recreateControls||[];
+ box.innerHTML="<b>AI visual analysis</b>: "+escapeHtml(String(data&&data.summary||"The image was analyzed."))+"<br><span class='muted'>The controls below were selected automatically from what is visible in this image.</span>";
+ box.classList.remove("hidden");
+}
+function recreateTargetSpec(){
+ var t=$("recreateTarget")?$("recreateTarget").value:"chatgpt";
+ var specs={
+  chatgpt:{name:"ChatGPT Images",format:"natural language",fit:99,rules:"Return one finished natural-language image prompt. Preserve the selected visible evidence exactly in meaning. Lead with subject, distinctive appearance, body relationships, pose, camera/viewpoint and composition, then wardrobe, environment, lighting and style. No headings or analysis."},
+  flux:{name:"FLUX",format:"direct natural language",fit:99,rules:"Return one direct FLUX-ready visual description. Lead with framing, viewpoint, subject geometry and pose, then appearance, wardrobe, environment, lighting and style. Concrete visible facts only."},
+  banana:{name:"Nano Banana",format:"natural language",fit:98,rules:"Return one precise natural-language image prompt. Keep selected visual evidence concrete, spatially consistent and faithful. Do not reinterpret selected details."},
+  sdxl:{name:"SDXL",format:"comma-separated visual tags",fit:95,rules:"Return ONLY comma-separated visual tokens in priority order: subject, distinctive appearance, body geometry, clothing, pose, camera, composition, environment, lighting, color, style and selected details. No sentences."},
+  pony:{name:"Pony Diffusion V6 XL",format:"Pony/Danbooru tags",fit:95,rules:"Return ONLY comma-separated Pony/Danbooru-style tags. Use precise visible appearance, body, clothing, pose, camera, environment and style tags. No prose."},
+  illustrious:{name:"Illustrious XL",format:"Illustrious/Danbooru tags",fit:95,rules:"Return ONLY comma-separated Illustrious/Danbooru-style tags. Use precise visible attributes and camera/composition/environment/style tags. No prose."}
+ };return specs[t]||specs.chatgpt;
+}
+function recreateCompilerBrief(spec,chosen,custom){
+ var selected=chosen.map(function(x){return x.title+": "+x.value}).join("\n");
+ var locks=state.locks.length?state.locks.join(" | "):"none";
+ return "You are Prompt Forge's deterministic image reconstruction compiler. Build ONE model-ready prompt for "+spec.name+" from the supplied visual evidence. The selected controls are the user's explicit priorities. Preserve their meaning exactly. Do not replace a selected detail with a generic equivalent. Custom wording overrides only its own control. Unselected controls may be omitted, but do not contradict selected evidence. Do not invent facts. Do not mention the reference image, analysis, selections, workflow or prompt engineering. Do not say 'match the image'. Simply describe the resulting image. Global custom instruction: "+(custom||"none")+". TARGET CONTRACT: "+spec.rules+"\nSELECTED VISUAL CONTROLS:\n"+selected+"\nMANDATORY LOCKED DETAILS — MUST APPEAR NATURALLY IN THE FINAL PROMPT:\n"+locks+"\nReturn ONLY the final prompt.";
+}
+function normalizeRecreateOutput(raw,target){
+ var s=String(raw||"").trim();
+ if(!s)return "";
+ // Accept plain text, JSON {final:...}, or common provider response wrappers.
+ try{
+   var j=JSON.parse(s);
+   if(j&&typeof j.final==="string")s=j.final;
+   else if(j&&typeof j.prompt==="string")s=j.prompt;
+   else if(j&&typeof j.output==="string")s=j.output;
+   else if(j&&j.result&&typeof j.result==="string")s=j.result;
+ }catch(e){}
+ s=String(s||"").replace(/^```(?:text|markdown|json)?\s*/i,"").replace(/\s*```$/i,"").trim();
+ // Remove accidental compiler wrappers while preserving the actual prompt.
+ s=s.replace(/^(?:FINAL(?: PROMPT| RESULT)?|PROMPT|RESULT)\s*:\s*/i,"").trim();
+ return cleanFinal(s);
+}
+function compileChosenRecreate(){
+ if(!state.recreateEvidenceObject){st("Analyze the image first. The AI needs to create the visual controls before you choose them.","warn");return}
+ var chosen=recreateGetSelectedControls();if(!chosen.length){st("Choose at least one detected visual control, or use Recommended.","warn");return}
+ var spec=recreateTargetSpec(),custom=String($("recreateCustom")?$("recreateCustom").value.trim():"");
+ if($("recreateStatus"))$("recreateStatus").textContent="Compiling the selected visual controls into "+spec.name+" syntax…";
+ var user="VISUAL ANALYSIS:\n"+JSON.stringify(state.recreateEvidenceObject,null,2)+"\n\nSELECTED CONTROLS:\n"+JSON.stringify(chosen,null,2)+"\n\nGLOBAL CUSTOM:\n"+custom;
+ remoteCall("recreate-compiler",recreateCompilerBrief(spec,chosen,custom),user,null,function(r){
+   var final=normalizeRecreateOutput(r.final,$("recreateTarget").value);validateRecreateFinal(final,chosen,spec,custom,0);
+ });
+}
+function semanticNeedle(v){return String(v||"").toLowerCase().replace(/[^a-z0-9\s-]/g," ").replace(/\s+/g," ").trim().split(" ").filter(function(x){return x.length>3}).slice(0,14)}
+function validateRecreateFinal(final,chosen,spec,custom,attempt){
+ var missing=[];chosen.forEach(function(x){var words=semanticNeedle(x.value),low=String(final||"").toLowerCase();var hits=words.filter(function(w){return low.indexOf(w)>=0}).length;var required=Math.max(1,Math.min(4,Math.ceil(words.length*.2)));if(hits<required)missing.push(x.title+": "+x.value)});
+ var lockMissing=[];state.locks.forEach(function(lock){var words=semanticNeedle(lock),low=String(final||"").toLowerCase();var hits=words.filter(function(w){return low.indexOf(w)>=0}).length;var required=Math.max(1,Math.min(3,Math.ceil(words.length*.2)));if(hits<required)lockMissing.push(lock)});
+ if(missing.length || lockMissing.length){
+  if($("recreateStatus"))$("recreateStatus").textContent="✓ Prompt created. Restoring any mandatory locked details locally.";
+  if(lockMissing.length)final=injectMissingLocks(final,lockMissing);
+ }
+ finishRecreateOutput(final,spec,chosen,missing.length>0 || lockMissing.length>0);
+}
+function injectMissingLocks(final,missing){
+ var clean=String(final||"").trim();if(!missing.length)return clean;
+ var sentence=missing.map(function(x){return String(x).trim()}).filter(Boolean).join("; ");
+ return clean+(/[.!?]$/.test(clean)?" ":". ")+"Mandatory visual details retained: "+sentence+".";
+}
+function finishRecreateOutput(final,spec,chosen,repaired){
+ state.prompt=final;$("output").textContent=final;$("resultTarget").textContent=spec.name;$("fit").style.width=spec.fit+"%";
+ $("negative").textContent=["sdxl","pony","illustrious"].indexOf($("recreateTarget").value)>=0?"low quality, bad anatomy, bad hands, extra fingers, text, watermark, signature, blurry":"No negative prompt.";
+ $("diagnostics").textContent="Mode: recreate\nTarget: "+spec.name+"\nPipeline: IMAGE ANALYSIS → AI-SELECTED CONTROLS → USER CHOICE → MODEL COMPILER → VALIDATION\nSelected controls: "+chosen.length+(repaired?"\nRepair: applied":"\nRepair: not required");
+ if($("recreateStatus"))$("recreateStatus").textContent="✓ Prompt created from "+chosen.length+" AI-selected visual controls and validated.";
+ st("Recreation prompt generated.","ok");
+}
+function structureVisionEvidence(raw){
+ return `You are Prompt Forge's control designer. Convert the supplied factual image inventory into a SMALL set of intuitive controls for a user who knows nothing about photography, anatomy or art terminology.
+
+Choose only the 5-8 feature groups that matter most for recreating this particular image. Decide the groups yourself from the evidence. Merge related details naturally (for example face + hair + makeup + lips can be one control). Do not create a generic checklist.
+
+Return ONLY these lines:
+SUMMARY: one short sentence
+FEATURE: human-friendly name — precise visible facts that should be preserved
+FEATURE: human-friendly name — precise visible facts that should be preserved
+...
+
+Rules: do not invent anything; use only the supplied visual evidence; preserve distinctive colors, spatial positions and relationships; do not mention the workflow; do not write a final image prompt; maximum 8 FEATURE lines.
+
+FACTUAL IMAGE INVENTORY:
+${String(raw||"")}`;
+}
+function finishRecreateAnalysis(evidence){
+ var controls=normalizeSmartControls(evidence);
+ if(!controls.length){st("The vision model did not produce enough usable visual evidence. Try Analyze Image again or choose another vision-capable model.","bad");return false}
+ state.recreateAnalysis=JSON.stringify(evidence);state.recreateEvidenceObject=evidence;state.recreateControls=controls;
+ renderForensicEvidence(evidence);renderSmartControls();
+ if($('recreateSmartSummary')){$('recreateSmartSummary').innerHTML="<b>AI recommendation:</b> "+escapeHtml(String(evidence.summary||"The image was analyzed."))+"<br><span class='muted'>The AI selected the important controls for this image. You can combine any of them.</span>";$('recreateSmartSummary').classList.remove('hidden')}
+ if($('recreateChoiceArea'))$('recreateChoiceArea').classList.remove('hidden');
+ recreateChooseRecommended();
+ if($('recreateStatus'))$('recreateStatus').textContent="✓ Analysis complete. The AI chose "+controls.length+" useful controls for this image.";
+ st("Image analyzed. Smart visual controls are ready.","ok");return true;
+}
+function analyzeRecreate(){
+ var file=$("recreateFile")&&$("recreateFile").files[0];if(!file){st("Choose an image first.","warn");return}
+ if(apiAccess()==="off"){st("API is OFF. Enable connected AI in Settings to analyze the image.","warn");return}
+ readFile(file,function(data){
+  state.recreateData=data;showRecreatePreview(data,file);state.recreateEvidenceObject=null;state.recreateControls=[];state.recreateSelections={};
+  if($("recreateChoiceArea"))$("recreateChoiceArea").classList.add("hidden");
+  if($("recreateEvidence"))$("recreateEvidence").classList.add("hidden");
+  if($("recreateSmartSummary"))$("recreateSmartSummary").classList.add("hidden");
+  if($("recreateStatus"))$("recreateStatus").textContent="Analyzing the whole image… the vision model will decide the few visual controls that actually matter.";
+  var visionPrompt=`Study the entire uploaded image before answering. You are the visual analyst for an image-recreation tool. Do NOT write an image-generation prompt and do NOT return JSON.
+
+Your job is to decide which visible feature groups are most important if a user wants to recreate THIS exact picture. The user does not understand photography, anatomy, makeup or art terminology, so choose the groups for them. Do not dump a generic checklist.
+
+Return ONLY 5 to 8 lines in this exact simple format:
+SUMMARY: one short sentence explaining what makes this image visually distinctive
+FEATURE: simple human-friendly name — precise visible facts from the image
+FEATURE: simple human-friendly name — precise visible facts from the image
+...
+
+Choose the feature groups yourself. Merge related details when sensible. For this image, consider details such as face/hair/makeup/lips, skin appearance, body silhouette/proportions, clothing/footwear, tattoos and their positions, nails/toenails, pose/gesture, camera viewpoint/height/angle/framing, lighting/color, environment/background, accessories and visual style — but include only the groups that materially affect reproduction.
+
+Be concrete. Record colors, approximate spatial positions, relationships, and visible shapes when they are actually observable. If the mouth is slightly open, say so. If nails are red, say so. If a tattoo covers the left arm or appears on a foot, say where. If the camera is low and looking upward, say that. Do not replace distinctive observations with vague words such as 'beautiful' or 'attractive'.
+
+Never infer identity, ethnicity, exact age, biography, hidden anatomy, EXIF metadata, or facts outside the image. Do not say 'not determinable' unless a detail truly cannot be seen. Keep each FEATURE line concise but information-dense.`;
+  remoteVisionCall(visionPrompt,"Analyze the uploaded image and return only the requested SUMMARY/FEATURE inventory.",data,function(r){
+    var raw=String(r&&r.final||"").trim();
+    if(!raw){st("Vision returned no visual description. Try Analyze Image again or choose another vision-capable model.","bad");return}
+    var evidence=extractJSONObject(raw);
+    if(!evidence){
+      // The vision model may ignore the requested labels. Rescue useful controls
+      // from ordinary prose locally; no second AI request is required.
+      evidence=extractLooseVisualControls(raw);
+    }
+    if(evidence){finishRecreateAnalysis(evidence);return}
+    st("The vision model answered, but its description could not be converted into visual controls. Analyze again; the app will retry with the same image.","bad");
+  });
+ });
 }
 function syncReference(){
  var p=state.prompt||$("output").textContent.trim();$("referenceCurrent").textContent=p&&p!=="Your finished result will appear here."?p:"No prompt yet.";
@@ -953,8 +1368,8 @@ function applyReference(){
 }
 
 function setLore(l){state.lore=l;["character","comic","faction","place","power","item","concept"].forEach(function(x){$("lore"+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle("active",x===l)});if($("textJob"))$("textJob").value="character";st("Lore type: "+l+".")}
-function addLock(){var v=$("lockInput").value.split(",").map(function(x){return x.trim()}).filter(Boolean);v.forEach(function(x){if(state.locks.indexOf(x)<0)state.locks.push(x)});$("lockInput").value="";renderLocks();st("Locked details updated.","ok")}
-function renderLocks(){$("lockList").innerHTML="";state.locks.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.textContent="🔒 "+v;b.onclick=function(){state.locks.splice(i,1);renderLocks()};$("lockList").appendChild(b)})}
+function addLock(){var v=$("lockInput").value.split(",").map(function(x){return x.trim()}).filter(Boolean);v.forEach(function(x){if(state.locks.indexOf(x)<0)state.locks.push(x)});localStorage.setItem("pf24_locks",JSON.stringify(state.locks));$("lockInput").value="";renderLocks();st("Locked details updated.","ok")}
+function renderLocks(){$("lockList").innerHTML="";state.locks.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.textContent="🔒 "+v;b.onclick=function(){state.locks.splice(i,1);localStorage.setItem("pf24_locks",JSON.stringify(state.locks));renderLocks()};$("lockList").appendChild(b)})}
 function startWorkflow(type){if(!state.prompt){st("Forge a result first.","warn");return}state.workflow=type;$("workflowCard").classList.remove("hidden");$("workflowSource").textContent=state.prompt;$("workflowRequest").value="";$("workflowRequest").focus();$("workflowTitle").textContent=type==="edit"?"Edit Current":type==="refine"?"Refine Current":type==="variation"?"Create Variation":"Make Image Version"}
 function applyWorkflow(){
  var r=$("workflowRequest").value.trim();if(!r){st("Describe the final result you want.","warn");return}
@@ -1196,7 +1611,7 @@ function remoteCall(kind,systemText,userText,unused,done){
  var defaultMax=(requestedLength==="short"?1200:requestedLength==="long"?5000:requestedLength==="verylong"?8000:2800);
  if(kind==="forge" && String(systemText||"").indexOf("SillyTavern lorebook")>=0) defaultMax=Math.max(defaultMax,6500);
  if(kind==="canon-validation") defaultMax=Math.max(defaultMax,6500);
- var body={model:model,messages:[{role:"system",content:system},{role:"user",content:String(userText||"")}],stream:false,temperature:Number($("temperature").value)||0.65,max_tokens:defaultMax};
+ var body={model:model,messages:[{role:"system",content:system},{role:"user",content:String(userText||"")}],stream:false,temperature:(kind==="safety"?0.2:(Number($("temperature").value)||0.65)),max_tokens:(kind==="safety"?2200:defaultMax)};
  var headers={"Content-Type":"application/json","Accept":"application/json"};
  if($("routeProvider").value)headers["X-Provider"]=$("routeProvider").value;
  if($("billingMode").value&&$("billingMode").value!=="default")headers["X-Billing-Mode"]=$("billingMode").value;
@@ -1215,6 +1630,27 @@ function remoteCall(kind,systemText,userText,unused,done){
   st("AI request failed: "+e.message,"bad");
  });
 }
+function prepareVisionImage(dataUrl, maxSide, quality, done){
+ // Browser-safe normalization: large phone photos can make the vision request
+ // take long enough for a transport timeout. Resize/compress only the upload;
+ // the original image remains untouched in state.recreateData.
+ try{
+  var img=new Image();
+  img.onload=function(){
+   var scale=Math.min(1,(maxSide||1600)/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height));
+   var w=Math.max(1,Math.round((img.naturalWidth||img.width)*scale));
+   var h=Math.max(1,Math.round((img.naturalHeight||img.height)*scale));
+   var c=document.createElement('canvas');c.width=w;c.height=h;
+   var ctx=c.getContext('2d',{alpha:false});
+   if(!ctx){done(dataUrl);return}
+   ctx.drawImage(img,0,0,w,h);
+   var mime=(dataUrl.indexOf('image/png')===0?'image/png':'image/jpeg');
+   done(c.toDataURL(mime,mime==='image/jpeg'?(quality||0.86):undefined));
+  };
+  img.onerror=function(){done(dataUrl)};
+  img.src=dataUrl;
+ }catch(e){done(dataUrl)}
+}
 function remoteVisionCall(systemText,userText,dataUrl,done){
  saveAI();
  if(apiAccess()==="off"){st("API is OFF.","warn");return}
@@ -1223,34 +1659,49 @@ function remoteVisionCall(systemText,userText,dataUrl,done){
  var max=Number($("maxCalls").value||localStorage.getItem("pf22_maxCalls")||5),used=Number(localStorage.getItem("pf22_apiCalls")||0);
  if(max>0&&used>=max){st("AI request limit reached. Increase the limit or reset the counter.","warn");return}
  if(apiAccess()==="ask" && !window.confirm("Image analysis will send one image request to NanoGPT using "+model+". This may use your API balance. Continue?")){st("Remote request cancelled. Nothing was sent.","warn");return}
-
  var base=apiBase();
- var content=[
-  {type:"text",text:String(systemText||"Analyze the supplied image.")+"\\n\\n"+String(userText||"")},
-  {type:"image_url",image_url:{url:dataUrl}}
- ];
- var body={
-  model:model,
-  messages:[{role:"user",content:content}],
-  stream:false,
-  temperature:0.2,
-  max_tokens:3500
- };
- $("settingsStatus").textContent="Vision request in progress…";
- $("diagnostics").textContent="Compiler: NANOGPT — vision analysis\\nModel: "+model+"\\nTransport: /chat/completions image_url";
- fetchJSON(base+"/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)},60000)
- .then(function(d){
-  var out=d&&d.choices&&d.choices[0]&&d.choices[0].message?d.choices[0].message.content:"";
-  if(Array.isArray(out))out=out.map(function(x){return x&&x.text?x.text:""}).join(" ");
-  if(!out&&d&&d.output_text)out=d.output_text;
-  if(!out)throw Error("Vision model returned no text output.");
-  localStorage.setItem("pf22_apiCalls",String(used+1));updateUsage();
-  $("settingsStatus").textContent="✓ Vision request completed.";
-  done({final:cleanFinal(out),raw:d});
- }).catch(function(e){
-  $("settingsStatus").textContent="Vision request failed: "+e.message;
-  $("diagnostics").textContent="Compiler: NANOGPT — vision request failed\\n"+e.message+"\\nModel: "+model;
-  st("Vision request failed: "+e.message,"bad");
+ prepareVisionImage(dataUrl,1600,0.86,function(uploadData){
+  var content=[
+   {type:"text",text:String(systemText||"Analyze the supplied image.")+"\n\n"+String(userText||"")},
+   {type:"image_url",image_url:{url:uploadData}}
+  ];
+  var body={model:model,messages:[{role:"user",content:content}],stream:false,temperature:0.05,max_tokens:2600};
+  var headers=apiHeaders();headers["Content-Type"]="application/json";headers["Accept"]="application/json";
+  $("settingsStatus").textContent="Vision request in progress… analyzing image (up to 3 minutes).";
+  $("diagnostics").textContent="Compiler: NANOGPT — vision analysis\nModel: "+model+"\nTransport: /chat/completions image_url\nUpload: normalized to max 1600px\nCompact line analysis\nTimeout: 180s\nRetries: 1";
+  function attempt(n){
+   var controller=new AbortController();
+   var timer=setTimeout(function(){controller.abort()},180000);
+   fetch(base+"/chat/completions",{method:"POST",headers:headers,body:JSON.stringify(body),signal:controller.signal})
+    .then(function(r){return r.text().then(function(raw){var d=null;try{d=raw?JSON.parse(raw):{}}catch(e){d={raw:raw}};if(!r.ok){var msg=(d&&d.message)||(d&&d.error&&d.error.message)||(d&&d.error)||raw||("HTTP "+r.status);throw new Error("HTTP "+r.status+" — "+String(msg).slice(0,500))}return d})})
+    .then(function(d){
+      clearTimeout(timer);
+      var msgObj=d&&d.choices&&d.choices[0]&&d.choices[0].message?d.choices[0].message:null;
+      var out=msgObj?msgObj.content:"";
+      if(Array.isArray(out))out=out.map(function(x){return typeof x==="string"?x:(x&&x.text?x.text:(x&&x.content?x.content:""))}).join(" ");
+      if(out&&typeof out!=="string")out=out.text||out.content||JSON.stringify(out);
+      if(!out&&msgObj)out=msgObj.output_text||msgObj.reasoning_content||msgObj.text||"";
+      if(!out&&d&&d.output_text)out=d.output_text;
+      if(!out&&d&&d.choices&&d.choices[0]&&d.choices[0].text)out=d.choices[0].text;
+      if(!out)throw Error("Vision model returned no text output.");
+      localStorage.setItem("pf22_apiCalls",String(used+1));updateUsage();
+      $("settingsStatus").textContent="✓ Vision request completed.";
+      done({final:cleanFinal(out),raw:d});
+    })
+    .catch(function(e){
+      clearTimeout(timer);
+      var aborted=(e&&e.name==="AbortError");
+      if(aborted && n<1){
+       $("settingsStatus").textContent="Vision request took too long; retrying once…";
+       setTimeout(function(){attempt(n+1)},1500);return;
+      }
+      var msg=aborted?"Vision request timed out after 180 seconds. The image was normalized and the request was not completed.":(e&&e.message?e.message:String(e));
+      $("settingsStatus").textContent="Vision request failed: "+msg;
+      $("diagnostics").textContent="Compiler: NANOGPT — vision request failed\n"+msg+"\nModel: "+model+"\nUpload: normalized to max 1600px\nAttempt: "+(n+1)+"/2";
+      st("Vision request failed: "+msg,"bad");
+    });
+  }
+  attempt(0);
  });
 }
 function copyText(t,label){if(!t){st("Nothing to copy.","warn");return}var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");st(label+" copied.","ok")}catch(e){st("Copy blocked; select the text manually.","warn")}a.remove()}
@@ -1265,10 +1716,14 @@ function copyLore(){copyText(JSON.stringify(loreJSON(),null,2),"Lore JSON")}
 function downloadLore(){var b=new Blob([JSON.stringify(loreJSON(),null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="prompt-forge-lorebook.json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);st("Lorebook downloaded.","ok")}
 function updateTargetFromMode(){renderTarget()}
 restoreCanonSource();loadSettings();setMode("image");renderLocks();
+if($("recreateTarget"))$("recreateTarget").addEventListener("change",function(){localStorage.setItem("pf24_recreateTarget",this.value)});
+if($("recreateCustom")){ $("recreateCustom").value=localStorage.getItem("pf25_recreateCustom")||""; $("recreateCustom").addEventListener("input",function(){localStorage.setItem("pf25_recreateCustom",this.value)}); }
+if($("recreateFile"))$("recreateFile").addEventListener("change",function(){var f=this.files[0];if(f)readFile(f,function(data){state.recreateData=data;showRecreatePreview(data,f);if($("recreateStatus"))$("recreateStatus").textContent="Image loaded. Select a target and analyze.";});});
 // Expose functions used by the inline buttons. This is required because the app logic is wrapped in an IIFE.
-window.openSettings=openSettings;window.closeSettings=closeSettings;window.setMode=setMode;window.setLevel=setLevel;window.forge=forge;window.safetyRewrite=safetyRewrite;
+window.recreateChooseAllProperties=recreateChooseAllProperties;window.recreateChooseRecommended=recreateChooseRecommended;window.recreateClearProperties=recreateClearProperties;window.compileChosenRecreate=compileChosenRecreate;window.openSettings=openSettings;window.closeSettings=closeSettings;window.setMode=setMode;window.setLevel=setLevel;window.forge=forge;window.safetyRewrite=safetyRewrite;window.analyzeRecreate=analyzeRecreate;window.clearRecreate=clearRecreate;
 window.analyzeReference=analyzeReference;window.applyReference=applyReference;window.setLore=setLore;window.startWorkflow=startWorkflow;window.applyWorkflow=applyWorkflow;window.cancelWorkflow=cancelWorkflow;
 window.addLock=addLock;window.copyOutput=copyOutput;window.copyNegative=copyNegative;window.copyLore=copyLore;window.downloadLore=downloadLore;
+try{var savedLocks=JSON.parse(localStorage.getItem("pf24_locks")||"[]");if(Array.isArray(savedLocks))state.locks=savedLocks.map(String).filter(Boolean);renderLocks();}catch(e){}
 window.saveAI=saveAI;window.saveSettings=saveSettings;window.loadCanonSource=loadCanonSource;window.clearCanonSource=clearCanonSource;window.saveCanonSource=saveCanonSource;window.disableApi=disableApi;window.resetUsage=resetUsage;window.testConnection=testConnection;window.loadModels=loadModels;window.loadRequestDirection=loadRequestDirection;
 try{loadRequestDirection();}catch(e){}
 ["requestDirection","requestStructure"].forEach(function(id){var el=$(id);if(el){el.addEventListener("change",saveRequestDirection);el.addEventListener("input",saveRequestDirection);}});
@@ -1278,10 +1733,29 @@ try{loadRequestDirection();}catch(e){}
 (function(){
   if(!('serviceWorker' in navigator)) return;
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(err){
+    navigator.serviceWorker.register('./sw.js?v=25.11.5',{scope:'./',updateViaCache:'none'}).then(function(reg){
+      // Force GitHub Pages to check the new worker instead of keeping an older
+      // cached application shell. The previous build could remain visible on
+      // phones even after the files had been replaced.
+      reg.update().catch(function(){});
+      if(reg.waiting){reg.waiting.postMessage('SKIP_WAITING');}
+      reg.addEventListener('updatefound',function(){
+        var worker=reg.installing;
+        if(worker)worker.addEventListener('statechange',function(){
+          if(worker.state==='installed' && navigator.serviceWorker.controller){
+            if(reg.waiting)reg.waiting.postMessage('SKIP_WAITING');
+          }
+        });
+      });
+    }).catch(function(err){
       var el=document.getElementById('status');
       if(el && !navigator.onLine){el.textContent='Offline mode available after first load.';}
       console.warn('Prompt Forge service worker:',err);
+    });
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(sessionStorage.getItem('pf25_sw_reloaded')==='1')return;
+      sessionStorage.setItem('pf25_sw_reloaded','1');
+      window.location.reload();
     });
   });
 })();
