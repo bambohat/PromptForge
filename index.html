@@ -13,7 +13,7 @@
 <link rel="icon" href="./favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="theme-color" content="#090e1a">
-<title>Prompt Forge v25.37.1 — PWA</title>
+<title>Prompt Forge v25.37.3 — PWA</title>
 <style>
 :root{--bg:#090e1a;--panel:#111827;--field:#0b1220;--line:#2b3850;--text:#f6f7fb;--muted:#94a3b8;--accent:#8b7cff;--accentbg:#241f4a;--ok:#6ee7b7;--warn:#f5c76b;--bad:#fb7185}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}body{min-width:0}main,.settings,.card,.grid,.row,.tabs{min-width:0}img{max-width:100%;height:auto}
@@ -51,7 +51,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--accent)}label{display
 .reference-jobs label{display:inline-flex;align-items:center;gap:6px;padding:9px 11px;border:1px solid var(--border,#27304a);border-radius:10px;background:var(--panel,#141b2d);font-size:13px}
 .reference-jobs input{accent-color:#7c5cff}
 
-button,select,input,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:contain;min-height:100%} body{overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch} button,select,input,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .header-actions{display:flex;gap:6px;align-items:center}.library-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.library-toolbar button{min-height:40px}.library-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.library-stat{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:9px}.library-stat strong{display:block;font-size:18px}.library-stat span{font-size:11px;color:var(--muted)}.library-list{display:grid;gap:8px;margin-top:10px}.library-item{border:1px solid var(--line);border-radius:14px;background:#0d1524;padding:11px}.library-item-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.library-item-title{font-weight:900}.library-item-meta{font-size:11px;color:var(--muted);margin-top:3px}.library-item-preview{font-size:12px;line-height:1.45;color:#d6dbea;margin-top:8px;max-height:84px;overflow:hidden;white-space:pre-wrap}.library-item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.library-item-actions button{min-height:38px;padding:7px 9px}.folder-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 7px;font-size:10px;color:var(--muted)} .library-empty{padding:20px 10px;text-align:center;color:var(--muted);font-size:13px}@media(max-width:480px){.header-actions button{min-height:40px;padding:7px 8px;font-size:11px}.library-summary{grid-template-columns:1fr 1fr}.library-summary .library-stat:last-child{grid-column:span 2}}
@@ -374,7 +374,7 @@ html,body,#libraryOverlay,.settings,.library-dialog,.library-dialog-body,.librar
 
 <section class="card">
 <div class="title">Locked details</div>
-<div class="muted">Facts that must appear naturally in every finished result. They are woven into the description, not printed as a trailing keyword list.</div>
+<div class="muted">Facts that must appear naturally in every finished result. Adding a lock also updates the current result immediately when one exists; Forge then validates it semantically on the next generation.</div>
 <div class="row"><input id="lockInput" type="text" placeholder="black hair, scar, katana"><button type="button" onclick="addLock()">Add</button></div>
 <div class="chips" id="lockList" style="margin-top:8px"></div>
 </section>
@@ -1638,7 +1638,34 @@ function applyReference(){
 }
 
 function setLore(l){state.lore=l;["character","comic","faction","place","power","item","concept"].forEach(function(x){$("lore"+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle("active",x===l)});if($("textJob"))$("textJob").value="character";st("Lore type: "+l+".")}
-function addLock(){var v=$("lockInput").value.split(",").map(function(x){return x.trim()}).filter(Boolean);v.forEach(function(x){if(state.locks.indexOf(x)<0)state.locks.push(x)});localStorage.setItem("pf24_locks",JSON.stringify(state.locks));$("lockInput").value="";renderLocks();st("Locked details updated.","ok")}
+function lockSentence(lock){
+ var x=String(lock||"").trim(); if(!x)return "";
+ var l=x.toLowerCase();
+ if(/\b(hair|hairstyle|pigtail|ponytail|braid|bangs)\b/.test(l))return "The subject has "+x+".";
+ if(/\b(lipstick|lips|makeup|eyeliner|eyeshadow|mascara)\b/.test(l))return "The subject has "+x+".";
+ if(/\b(nail|nails|fingernail|toenail|toenails)\b/.test(l))return "The subject has "+x+".";
+ if(/\b(outfit|clothes|clothing|dress|skirt|trousers|pants|shirt|top|jacket|coat|shoes|heels|boots)\b/.test(l))return "The subject wears "+x+".";
+ if(/\b(couch|sofa|chair|table|bed|room|studio|bar|street|location|setting)\b/.test(l))return "The scene includes "+x+".";
+ if(/\b(light|lighting|camera|lens|angle|framing|shot|composition|background|foreground)\b/.test(l))return "The image uses "+x+".";
+ if(/\b(pose|posture|seated|standing|sitting|lying)\b/.test(l))return "The subject is "+x+".";
+ return "The final result includes "+x+".";
+}
+function addLock(){
+ var v=$("lockInput").value.split(",").map(function(x){return x.trim()}).filter(Boolean),added=[];
+ v.forEach(function(x){if(state.locks.indexOf(x)<0){state.locks.push(x);added.push(x)}});
+ localStorage.setItem("pf24_locks",JSON.stringify(state.locks));$("lockInput").value="";renderLocks();
+ if(added.length && state.prompt){
+  var current=String(state.prompt||"").trim();
+  added.forEach(function(x){
+   if(current.toLowerCase().indexOf(x.toLowerCase())<0) current=current+(/[.!?]$/.test(current)?" ":". ")+lockSentence(x);
+  });
+  state.prompt=current;$("output").textContent=current;
+  if($("diagnostics"))$("diagnostics").textContent="Locked details: "+state.locks.length+" active\nCurrent result updated immediately. Forge will semantically validate all locks on the next generation.";
+  st("Locked detail added and current result updated.","ok");
+ }else if(added.length){
+  st("Locked detail added. It will be enforced on the next Forge result.","ok");
+ }else st("That locked detail is already active.","warn");
+}
 function renderLocks(){$("lockList").innerHTML="";state.locks.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.textContent="🔒 "+v;b.onclick=function(){state.locks.splice(i,1);localStorage.setItem("pf24_locks",JSON.stringify(state.locks));renderLocks()};$("lockList").appendChild(b)})}
 function startWorkflow(type){if(!state.prompt){st("Forge a result first.","warn");return}state.workflow=type;$("workflowCard").classList.remove("hidden");$("workflowSource").textContent=state.prompt;$("workflowRequest").value="";$("workflowRequest").focus();$("workflowTitle").textContent=type==="edit"?"Edit Current":type==="refine"?"Refine Current":type==="variation"?"Create Variation":"Make Image Version"}
 function applyWorkflow(){
@@ -2320,7 +2347,7 @@ try{loadRequestDirection();}catch(e){}
 (function(){
   if(!('serviceWorker' in navigator)) return;
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('./sw.js?v=25.37.1',{scope:'./',updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('./sw.js?v=25.37.3',{scope:'./',updateViaCache:'none'}).then(function(reg){
       // Force GitHub Pages to check the new worker instead of keeping an older
       // cached application shell. The previous build could remain visible on
       // phones even after the files had been replaced.
