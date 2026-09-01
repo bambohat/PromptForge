@@ -13,7 +13,7 @@
 <link rel="icon" href="./favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <meta name="theme-color" content="#090e1a">
-<title>Prompt Forge v25.38.3 — PWA</title>
+<title>Prompt Forge v25.38.20 — PWA</title>
 <style>
 :root{--bg:#090e1a;--panel:#111827;--field:#0b1220;--line:#2b3850;--text:#f6f7fb;--muted:#94a3b8;--accent:#8b7cff;--accentbg:#241f4a;--ok:#6ee7b7;--warn:#f5c76b;--bad:#fb7185}
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}body{min-width:0}main,.settings,.card,.grid,.row,.tabs{min-width:0}img{max-width:100%;height:auto}
@@ -51,7 +51,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--accent)}label{display
 .reference-jobs label{display:inline-flex;align-items:center;gap:6px;padding:9px 11px;border:1px solid var(--border,#27304a);border-radius:10px;background:var(--panel,#141b2d);font-size:13px}
 .reference-jobs input{accent-color:#7c5cff}
 
-html{min-height:100%;overscroll-behavior-y:none} body{min-height:100%;touch-action:auto} button,select,input,textarea{-webkit-tap-highlight-color:transparent}
+html{min-height:100%;overscroll-behavior-y:contain} body{min-height:100%;touch-action:auto;overflow-x:hidden} button,select,input,textarea{-webkit-tap-highlight-color:transparent}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .header-actions{display:flex;gap:6px;align-items:center}.library-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.library-toolbar button{min-height:40px}.library-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.library-stat{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:9px}.library-stat strong{display:block;font-size:18px}.library-stat span{font-size:11px;color:var(--muted)}.library-list{display:grid;gap:8px;margin-top:10px}.library-item{border:1px solid var(--line);border-radius:14px;background:#0d1524;padding:11px}.library-item-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.library-item-title{font-weight:900}.library-item-meta{font-size:11px;color:var(--muted);margin-top:3px}.library-item-preview{font-size:12px;line-height:1.45;color:#d6dbea;margin-top:8px;max-height:84px;overflow:hidden;white-space:pre-wrap}.library-item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.library-item-actions button{min-height:38px;padding:7px 9px}.folder-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 7px;font-size:10px;color:var(--muted)} .library-empty{padding:20px 10px;text-align:center;color:var(--muted);font-size:13px}@media(max-width:480px){.header-actions button{min-height:40px;padding:7px 8px;font-size:11px}.library-summary{grid-template-columns:1fr 1fr}.library-summary .library-stat:last-child{grid-column:span 2}}
@@ -69,6 +69,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .library-item-copy{min-width:0;flex:1}.library-item-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.library-item-preview{max-height:64px}.library-item-head{align-items:center}.favorite-star{min-width:42px!important;width:42px!important;height:42px!important;border-radius:12px!important;padding:0!important;font-size:20px!important;flex:0 0 42px!important}
 .library-empty-icon{font-size:34px;margin-bottom:8px}.library-empty strong{display:block;color:var(--text);margin-bottom:4px}
 .evidence-preview{width:100%;max-height:65vh;object-fit:contain;border-radius:14px;border:1px solid var(--line);background:#070c15}.evidence-text-preview{white-space:pre-wrap;overflow:auto;max-height:60vh;font-size:13px;line-height:1.5}
+.prompt-version-note{font-size:12px;color:var(--muted);line-height:1.45}.library-dialog details summary{color:var(--text)}
 @media(max-width:480px){.library-nav{gap:8px}.library-nav-card{min-height:90px;padding:12px}.library-thumb,.library-folder-icon{width:58px;height:58px;flex-basis:58px}.library-section-head button{min-height:44px}.library-item-main{gap:9px}}
 /* v25.23 professional library UX */
 .library-modal{z-index:99999!important;pointer-events:auto!important;overscroll-behavior:contain}
@@ -137,7 +138,7 @@ html,body,#libraryOverlay,.settings,.library-dialog,.library-dialog-body,.librar
 .template-ai-panel{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#111b31,#0b1220)}
 .template-ai-button{min-height:48px!important;font-weight:900!important;border-color:var(--accent)!important;background:var(--accentbg)!important}
 .template-ai-status{font-size:12px;line-height:1.45;color:var(--muted)}
-.library-section-head{position:sticky;top:0;z-index:10;background:var(--panel);padding:6px 0 10px}
+.library-section-head{position:relative;z-index:20;background:var(--panel);padding:6px 0 10px}.library-section-head button{position:relative;z-index:100!important;display:block!important;min-height:48px!important;min-width:118px!important;font-weight:900;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
 .library-section-head button{min-height:48px!important;min-width:118px!important;font-weight:900}
 .library-nav-card{cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
 @media(max-width:480px){.library-nav-card{min-height:82px!important}.library-section-head{gap:8px}.library-section-head button{min-width:108px!important}.template-ai-button{width:100%}}
@@ -166,6 +167,15 @@ html,body,#libraryOverlay,.settings,.library-dialog,.library-dialog-body,.librar
 
 /* v25.38 reusable request-instruction library */
 .saved-instruction-quick{display:flex;gap:7px;align-items:center;overflow:auto;padding:7px 0 2px;margin-bottom:2px}.saved-instruction-quick .saved-instruction-label{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted)}.saved-instruction-chip{flex:0 0 auto;max-width:220px;min-height:38px!important;padding:7px 10px!important;border-radius:11px!important;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saved-instruction-more{flex:0 0 auto;min-height:38px!important;padding:7px 10px!important}.instruction-editor-text{min-height:150px!important}.instruction-preview{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;color:#dfe4ef}.library-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.library-item.instruction-item{border-left:3px solid var(--accent)}.instruction-icon{width:58px;height:58px;flex:0 0 58px;border-radius:12px;display:grid;place-items:center;font-size:25px;background:var(--accentbg);border:1px solid var(--accent)}@media(max-width:480px){.saved-instruction-quick{margin-top:2px}.saved-instruction-chip{max-width:185px}.instruction-editor-text{min-height:135px!important}.library-nav{grid-template-columns:1fr 1fr}}
+</style>
+<style id="pf-v25-38-13-library-add">
+.library-favorite-choice{display:flex!important;align-items:center;gap:8px;text-align:left;width:100%;min-height:48px!important;pointer-events:auto!important;cursor:pointer!important}
+.library-favorite-choice strong{flex:1;min-width:0;overflow-wrap:anywhere}
+.library-section-head{z-index:auto!important}
+</style>
+<style id="pf-v25-38-16-version-control">
+.version-control-list{display:grid;gap:8px}.version-card{border:1px solid var(--line);border-radius:13px;background:var(--field);padding:10px}.version-card-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.version-card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.version-card-actions button{flex:1 1 140px;min-height:44px}.version-compare{display:grid;grid-template-columns:1fr 1fr;gap:9px}.version-compare textarea{min-height:220px;font-size:12px;line-height:1.5;resize:vertical}.version-recipe{white-space:pre-wrap;overflow:auto;max-height:260px;font-size:11px;line-height:1.45}.version-note{font-size:11px;color:var(--muted);line-height:1.4}
+@media(max-width:480px){.version-compare{grid-template-columns:1fr}.version-compare textarea{min-height:180px}.version-card-actions{display:grid;grid-template-columns:1fr}.version-card-actions button{width:100%}}
 </style>
 </head>
 <body>
@@ -389,7 +399,7 @@ html,body,#libraryOverlay,.settings,.library-dialog,.library-dialog-body,.librar
 <label>Evidence / result files <span class="muted">(optional — upload the image or text this prompt produced)</span></label>
 <input id="evidenceFiles" type="file" accept="image/png,image/jpeg,image/webp,text/plain,text/markdown,application/json" multiple>
 <div class="note">Evidence stays on this device with the saved prompt, so later you can see what the prompt was actually used for.</div>
-<div class="row"><button type="button" class="primary" onclick="saveCurrentPrompt()">Save to Library</button><button type="button" onclick="saveCurrentTemplate()">Save as Template</button><button type="button" onclick="copyOutput()">Copy Result</button><button type="button" onclick="copyNegative()">Copy Negative</button></div>
+<div class="row"><button type="button" class="primary" onclick="saveCurrentPrompt()">Save to Library</button><button type="button" onclick="saveCurrentTemplate()">Save as Template</button><button type="button" onclick="copyOutput()">Copy Result</button><button type="button" onclick="copyNegative()">Copy Negative</button></div><div style="margin-top:8px"><button type="button" id="addVersionFromForgeButton" onclick="addVersionFromForge()" style="width:100%">＋ Add Version to Saved Prompt</button></div><div class="note" style="margin-top:7px"><strong>Version Control:</strong> keep this result inside one saved prompt as V2, V3, V4… Choose the existing prompt, or create a new prompt as V1. This never creates a duplicate when adding a revision.</div>
 <div style="margin-top:8px"><div class="muted">Model fit</div><div class="score"><i id="fit"></i></div></div>
 <details><summary class="muted">Diagnostics</summary><div class="note" id="diagnostics">No result yet.</div><div class="note" id="negative">No negative prompt.</div></details>
 </section>
@@ -397,7 +407,7 @@ html,body,#libraryOverlay,.settings,.library-dialog,.library-dialog-body,.librar
 
 <div id="libraryOverlay" class="overlay hidden">
 <div class="settings">
-<div class="brand"><span>Library</span><button type="button" onclick="closeLibrary()">Close</button></div>
+<div class="brand"><span>Library</span><button type="button" id="libraryCloseButton" onclick="closeLibrary()">Close</button></div>
 <div class="sub">A private local workspace for proven prompts, reusable templates, folders and result evidence.</div>
 <section class="card">
 <div class="title">Your workspace</div>
@@ -413,12 +423,12 @@ html,body,#libraryOverlay,.settings,.library-dialog,.library-dialog-body,.librar
 <div class="grid" style="margin-top:10px"><div><label>Search library</label><input id="librarySearch" type="text" placeholder="Search names, ideas, prompts, templates…"></div><div><label>Show</label><select id="libraryFilter"><option value="all">Everything</option><option value="prompt">Saved prompts</option><option value="template">Templates</option><option value="instruction">Instructions</option><option value="folder">Folders</option></select></div></div><div class="grid" style="margin-top:9px"><div><label>Sort</label><select id="librarySort"><option value="updated">Recently updated</option><option value="newest">Newest first</option><option value="name">Name A–Z</option><option value="favorite">Favorites first</option><option value="type">Type</option></select></div><div><label>Folder</label><select id="libraryFolderSelect"><option value="all">All folders</option><option value="root">Unfiled</option></select></div></div>
 <div id="libraryFolderBar" class="chips" style="margin-top:9px"></div>
 </section>
-<section class="card"><div class="library-section-head"><div><div class="title" id="libraryListTitle">Saved prompts</div><div class="muted" id="libraryListSubtitle">Your proven results, with their recipes and visual evidence.</div></div><button type="button" id="libraryAddButton">＋ Add</button></div><div id="libraryList" class="library-list"></div></section>
+<section class="card"><div class="library-section-head"><div><div class="title" id="libraryListTitle">Saved prompts</div><div class="muted" id="libraryListSubtitle">Your proven results, with their recipes and visual evidence.</div></div><button type="button" id="libraryAddButton" onclick="libraryAddAction()">＋ Add</button></div><div id="libraryList" class="library-list"></div></section>
 </div></div>
 
 <div id="libraryEditorModal" class="library-modal hidden" aria-hidden="true">
  <div class="library-dialog" role="dialog" aria-modal="true">
-  <div class="library-dialog-head"><div><div id="libraryEditorTitle" class="library-dialog-title">Save to Library</div><div id="libraryEditorSubtitle" class="muted">Give this result a useful name and preserve the recipe behind it.</div></div><button type="button" onclick="closeLibraryEditor()">Close</button></div>
+  <div class="library-dialog-head"><div><div id="libraryEditorTitle" class="library-dialog-title">Save to Library</div><div id="libraryEditorSubtitle" class="muted">Give this result a useful name and preserve the recipe behind it.</div></div><button type="button" id="libraryEditorCloseButton">Close</button></div>
   <div id="libraryEditorBody" class="library-dialog-body"></div>
   <div id="libraryEditorActions" class="modal-actions"></div>
  </div>
@@ -512,7 +522,7 @@ html,body,#libraryOverlay,.settings,.library-dialog,.library-dialog-body,.librar
 <script>
 (function(){
 "use strict";
-var state={mode:"image",level:"preserve",lore:"character",locks:[],prompt:"",negative:"",workflow:null,referenceData:"",referenceAnalysis:"",recreateData:"",recreateAnalysis:"",recreateEvidenceObject:null,recreateControls:[],recreateSelections:{},loreEntries:[],canonSource:"",canonUrl:"",canonLoadedAt:"",library:{ready:false,items:[],folderId:"all",query:"",filter:"all",favoritesOnly:false,sort:"updated"}};
+var state={mode:"image",level:"preserve",lore:"character",locks:[],prompt:"",negative:"",workflow:null,referenceData:"",referenceAnalysis:"",recreateData:"",recreateAnalysis:"",recreateEvidenceObject:null,recreateControls:[],recreateSelections:{},loreEntries:[],canonSource:"",canonUrl:"",canonLoadedAt:"",library:{ready:false,items:[],folderId:"all",query:"",filter:"all",favoritesOnly:false,sort:"updated",currentPromptId:null}};
 var modelSets={
 image:[
 {v:"chatgpt",n:"ChatGPT Images",arch:"natural",fit:96},
@@ -675,11 +685,85 @@ function semanticProfileAdditions(level,content,mode,safety){
 function semanticProfileBrief(level,content,mode,safety){
  return enhancementContract(level,mode)+" "+contentContract(content)+" SAFETY REGISTER: "+safetyRegister(safety)+". SEMANTIC OUTPUT PROFILE: "+semanticProfileAdditions(level,content,mode,safety)+". This profile is mandatory and must materially affect wording, structure and detail selection; do not silently fall back to a generic default or reproduce the same output used by another profile.";
 }
+function visualPreferenceSelections(){
+ var fields=[
+  ["framing","framing"],["pose","pose"],["angle","shot angle"],["camera","camera/lens"],
+  ["dof","depth of field"],["lighting","lighting"],["artStyle","art style"],
+  ["grade","color grade"],["composition","composition"],["atmosphere","atmosphere"]
+ ];
+ return fields.map(function(x){
+  var el=$(x[0]),v=el&&el.value&&el.value!=="Auto"?String(el.value).trim():"";
+  return v?{key:x[0],label:x[1],value:v}:null;
+ }).filter(Boolean);
+}
+function visualPreferenceSentence(selections){
+ var parts=[];
+ (selections||[]).forEach(function(x){
+  var v=x.value;
+  if(x.key==="framing")parts.push(v.toLowerCase().indexOf("framing")>=0?v.toLowerCase():v.toLowerCase()+" framing");
+  else if(x.key==="pose")parts.push(v.toLowerCase()+" pose");
+  else if(x.key==="angle")parts.push(v.toLowerCase()+" viewpoint");
+  else if(x.key==="camera")parts.push((/^8|^11|^18|^85|^105|^135/.test(v)?"an ":"a ")+v+" lens");
+  else if(x.key==="dof")parts.push(v.toLowerCase());
+  else if(x.key==="lighting")parts.push(v.toLowerCase());
+  else if(x.key==="artStyle")parts.push(v.toLowerCase()+" visual style");
+  else if(x.key==="grade")parts.push(v.toLowerCase());
+  else if(x.key==="composition")parts.push(v.toLowerCase()+" composition");
+  else if(x.key==="atmosphere")parts.push(v.toLowerCase()+" atmosphere");
+ });
+ if(!parts.length)return "";
+ if(parts.length===1)return "The visual treatment uses "+parts[0]+".";
+ var last=parts.pop();
+ return "The visual treatment uses "+parts.join(", ")+", and "+last+".";
+}
+function visualPreferenceTags(selections){
+ return (selections||[]).map(function(x){return x.value.toLowerCase()}).join(", ");
+}
 function applyDeterministicProfile(text,level,content,mode,target,safety){
- // Compiler profiles are PRIVATE guidance. They must never be appended to the
- // user-facing artifact. Remote models receive the full semantic profile in
- // their private system brief; local mode simply preserves the generated text.
- return String(text||"").trim();
+ var s=String(text||"").trim();
+ if(!s)return s;
+ if(["image","edit","video"].indexOf(mode)<0)return s;
+ var selections=visualPreferenceSelections();
+ if(!selections.length)return s;
+ var low=s.toLowerCase();
+ var missing=selections.filter(function(x){return low.indexOf(x.value.toLowerCase())<0});
+ if(!missing.length)return s;
+ var arch=(modelSets[mode]||[]).find(function(x){return x.v===target});
+ if(arch&&arch.arch==="tags"){
+  var tags=visualPreferenceTags(missing);
+  if(tags)s+=(s?", ":"")+tags;
+ }else{
+  var sentence=visualPreferenceSentence(missing);
+  if(sentence)s+=(s?" ":"")+sentence;
+ }
+ return s.replace(/\s{2,}/g," ").trim();
+}
+function visualBaseForLiveUpdate(text){
+ var s=String(text||"").trim();
+ var selections=visualPreferenceSelections();
+ if(!s||!selections.length)return s;
+ // A remote model may already have echoed the selected controls. Remove only
+ // those exact current selections so changing one dropdown replaces the previous
+ // choice instead of accumulating stale choices.
+ selections.forEach(function(x){
+  var v=x.value.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  s=s.replace(new RegExp("(?:\\b"+v+"\\b)","ig"),function(match){return ""});
+ });
+ s=s.replace(/\s*,\s*,/g,", ").replace(/\s{2,}/g," ").replace(/(^[\s,]+|[\s,]+$)/g,"").trim();
+ return s;
+}
+function applyCurrentVisualPreferences(){
+ if(["image","edit","video"].indexOf(state.mode)<0)return;
+ var output=$("output"),current=String(state.prompt||"").trim();
+ if(!output||!current||current==="Your finished result will appear here.")return;
+ var base=state.visualLiveBasePrompt||state.visualBasePrompt||current;
+ if(!state.visualLiveBasePrompt)base=visualBaseForLiveUpdate(base);
+ var target=$("target")?$("target").value:"chatgpt";
+ var updated=applyDeterministicProfile(base,state.level,$("content")?$("content").value:"SFW",state.mode,target,$("safetyMode")?$("safetyMode").value:"balanced");
+ state.visualLiveBasePrompt=base;
+ state.prompt=cleanFinal(updated);
+ output.textContent=state.prompt;
+ st("Visual preferences applied to the current result.","ok");
 }
 
 function imagePrompt(idea){
@@ -687,10 +771,9 @@ function imagePrompt(idea){
  var subject=c?c.name+" from "+c.series+", "+c.appearance+". Wardrobe: "+c.wardrobe+". Character presence: "+c.personality+".":idea;
  if(m.arch==="tags"){
   var prefix=m.v==="pony"?"score_9, score_8_up, score_7_up, ":"";
-  return prefix+subject+", "+idea+(visual?", "+visual:"")+", detailed environment, coherent materials, clear subject separation, dimensional depth, clean visual hierarchy, "+semanticProfileAdditions(state.level,$("content").value,"image")+lockText();
+  return prefix+subject+", "+idea+", detailed environment, coherent materials, clear subject separation, dimensional depth, clean visual hierarchy, "+semanticProfileAdditions(state.level,$("content").value,"image")+lockText();
  }
  return "Create a finished image of "+subject+". "+idea+". "+
-  (visual?"Use this exact visual direction naturally: "+visual+". ":"")+
   "Use concrete spatial relationships, foreground/midground/background depth, believable materials, controlled perspective, coherent shadows and a clear focal subject."+
   (state.locks.length?" Include these mandatory visual facts naturally: "+state.locks.join(", ")+".":"");
 }
@@ -967,6 +1050,7 @@ function forgeLocal(){
  var content=$("content")?$("content").value:"SFW", safety=$("safetyMode")?$("safetyMode").value:"balanced", target=$("target").value;
  var q=state.mode==="image"?imagePrompt(idea):state.mode==="text"?textPrompt():state.mode==="video"?videoPrompt():state.mode==="audio"?audioPrompt():editPrompt();
  if(state.mode==="image"||state.mode==="edit") q=localSafetyPass(q,safety,content);
+ state.visualBasePrompt=String(q||"").trim();state.visualLiveBasePrompt="";
  q=applyDeterministicProfile(q,state.level,content,state.mode,target,safety);
  if(state.mode==="image") q=enforceImageTargetFormat(q,target);
  state.prompt=cleanFinal(q);$("output").textContent=state.prompt;
@@ -1090,13 +1174,14 @@ function forge(){
    }
    var finished=cleanFinal(r.final);
    if(state.mode==="image"||state.mode==="edit") finished=localSafetyPass(finished,$("safetyMode")?$("safetyMode").value:"balanced",$("content")?$("content").value:"SFW");
+   state.visualBasePrompt=String(finished||"").trim();state.visualLiveBasePrompt="";
    finished=applyDeterministicProfile(finished,state.level,$("content")?$("content").value:"SFW",state.mode,$("target").value,$("safetyMode")?$("safetyMode").value:"balanced");
    if(state.mode==="image") finished=enforceImageTargetFormat(finished,$("target").value);
    var missing=missingLockedFacts(finished);
    if(missing.length){
     $("diagnostics").textContent="Compiler: NANOGPT — validating locked details…";
     var repairSystem="Rewrite the supplied finished result once. Return ONLY the complete finished artifact. Keep the result unchanged except where necessary to naturally include these mandatory locked facts: "+missing.join(", ")+". Do not mention locks, validation, instructions, prompts, or this repair.";
-    remoteCall("forge-lock-repair",repairSystem,finished+"\n\nMandatory facts: "+missing.join(", "),null,function(rr){finished=cleanFinal(rr.final);if(state.mode==="image"||state.mode==="edit") finished=localSafetyPass(finished,$("safetyMode")?$("safetyMode").value:"balanced",$("content")?$("content").value:"SFW");finished=applyDeterministicProfile(finished,state.level,$("content")?$("content").value:"SFW",state.mode,$("target").value,$("safetyMode")?$("safetyMode").value:"balanced");if(state.mode==="image") finished=enforceImageTargetFormat(finished,$("target").value);state.prompt=finished;$("output").textContent=finished;finishForgeDisplay();}); return;
+    remoteCall("forge-lock-repair",repairSystem,finished+"\n\nMandatory facts: "+missing.join(", "),null,function(rr){finished=cleanFinal(rr.final);if(state.mode==="image"||state.mode==="edit") finished=localSafetyPass(finished,$("safetyMode")?$("safetyMode").value:"balanced",$("content")?$("content").value:"SFW");state.visualBasePrompt=String(finished||"").trim();state.visualLiveBasePrompt="";finished=applyDeterministicProfile(finished,state.level,$("content")?$("content").value:"SFW",state.mode,$("target").value,$("safetyMode")?$("safetyMode").value:"balanced");if(state.mode==="image") finished=enforceImageTargetFormat(finished,$("target").value);state.prompt=finished;$("output").textContent=finished;finishForgeDisplay();}); return;
    }
    state.prompt=finished;$("output").textContent=finished;finishForgeDisplay();
   });
@@ -1220,12 +1305,14 @@ function safetyRewrite(){
   // a deterministic finalization step. This is what guarantees that Light,
   // Balanced, Strict and Maximum cannot silently collapse into the same text.
   final=localSafetyPass(final,mode,$("content")?$("content").value:"SFW");
+  var safetyBaseFinal=String(final||"").trim();
+  final=applyDeterministicProfile(final,state.level,$("content")?$("content").value:"SFW",state.mode,$("target").value,mode);
   if(state.mode==="image") final=enforceImageTargetFormat(final,$("target").value);
-  finishSafetyOutput(final,mode,target);
+  finishSafetyOutput(final,mode,target,safetyBaseFinal);
  });
 }
-function finishSafetyOutput(final,mode,target){
- $("idea").value=final;state.prompt=final;$("output").textContent=final;$("content").value=$("content").value||"SFW";
+function finishSafetyOutput(final,mode,target,baseFinal){
+ $("idea").value=final;state.visualBasePrompt=String(baseFinal||final||"").trim();state.visualLiveBasePrompt="";state.prompt=final;$("output").textContent=final;$("content").value=$("content").value||"SFW";
  $("resultTarget").textContent=target;$("negative").textContent="No negative prompt.";
  $("diagnostics").textContent="Safety strategy: "+mode+"\nTarget: "+target+"\nCompiler: NANOGPT — tiered semantic safety reframe + deterministic vocabulary finalization";
  if($("safetyStatus"))$("safetyStatus").textContent="✓ "+mode+" safety rewrite completed with semantic fidelity validation.";
@@ -1460,7 +1547,7 @@ function injectMissingLocks(final,missing){
 function finishRecreateOutput(final,spec,chosen,repaired){
  final=localSafetyPass(final,$("safetyMode")?$("safetyMode").value:"balanced",$("content")?$("content").value:"SFW");
  final=enforceImageTargetFormat(final,$("recreateTarget").value);
- state.prompt=final;$("output").textContent=final;$("resultTarget").textContent=spec.name;$("fit").style.width=spec.fit+"%";
+ state.visualBasePrompt=String(final||"").trim();state.visualLiveBasePrompt="";state.prompt=final;$("output").textContent=final;$("resultTarget").textContent=spec.name;$("fit").style.width=spec.fit+"%";
  $("negative").textContent=["sdxl","pony","illustrious"].indexOf($("recreateTarget").value)>=0?"low quality, bad anatomy, bad hands, extra fingers, text, watermark, signature, blurry":"No negative prompt.";
  $("diagnostics").textContent="Mode: recreate\nTarget: "+spec.name+"\nPipeline: IMAGE ANALYSIS → AI-SELECTED CONTROLS → USER CHOICE → MODEL COMPILER → VALIDATION\nSelected controls: "+chosen.length+(repaired?"\nRepair: applied":"\nRepair: not required");
  if($("recreateStatus"))$("recreateStatus").textContent="✓ Prompt created from "+chosen.length+" AI-selected visual controls and validated.";
@@ -2063,34 +2150,33 @@ var pfLibraryStorage="indexeddb";
 var pfFallbackMemory=[];
 var PF_LIBRARY_TIMEOUT=3000;
 function pfId(prefix){return prefix+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,8)}
-function reliableTap(el,fn){
- if(!el||el.__pfReliable)return;el.__pfReliable=true;var last=0;
- function run(e){var now=Date.now();if(now-last<550)return;last=now;if(e){try{e.preventDefault();e.stopPropagation()}catch(x){}}try{var r=fn();if(r&&typeof r.catch==="function")r.catch(function(err){st("Action failed: "+(err&&err.message?err.message:String(err)),"bad")})}catch(err){st("Action failed: "+(err&&err.message?err.message:String(err)),"bad")}}
- el.addEventListener("pointerup",run,{passive:false});el.addEventListener("touchend",run,{passive:false});el.addEventListener("click",function(e){if(Date.now()-last<550){try{e.preventDefault();e.stopPropagation()}catch(x){}}else run(e)},{passive:false});
-}
-function buttonItem(parent,label,fn){
- var b=document.createElement("button");
- b.type="button";
- b.textContent=label;
- b.style.pointerEvents="auto";
- b.style.touchAction="manipulation";
- b.style.position="relative";
- b.style.zIndex="30";
- b.setAttribute("role","button");
- b.onclick=function(e){
-  try{if(e){e.preventDefault();e.stopPropagation()}}catch(x){}
-  if(b.__pfBusy)return false;
-  b.__pfBusy=true;
+function pfBindTap(el,fn){
+ if(!el)return el;
+ el.onclick=function(e){
+  try{if(e)e.stopPropagation()}catch(x){}
+  if(el.__pfBusy)return false;
+  el.__pfBusy=true;
   try{
-   var r=fn&&fn();
-   if(r&&typeof r.then==="function"){
-    r.catch(function(err){st("Action failed: "+(err&&err.message?err.message:String(err)),"bad")}).finally(function(){b.__pfBusy=false});
-   }else{b.__pfBusy=false}
-  }catch(err){b.__pfBusy=false;st("Action failed: "+(err&&err.message?err.message:String(err)),"bad")}
+   var r=fn&&fn(e);
+   if(r&&typeof r.finally==="function")r.finally(function(){el.__pfBusy=false});
+   else if(r&&typeof r.then==="function")r.then(function(){el.__pfBusy=false},function(){el.__pfBusy=false});
+   else el.__pfBusy=false;
+  }catch(err){
+   el.__pfBusy=false;
+   try{st("Action failed: "+(err&&err.message?err.message:String(err)),"bad")}catch(x){}
+  }
   return false;
  };
- parent.appendChild(b);
- return b
+ return el;
+}
+function reliableTap(el,fn){return pfBindTap(el,fn)}
+function buttonItem(parent,label,fn){
+ var b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("role","button");
+ b.addEventListener("click",function(e){
+  if(b.disabled)return;
+  try{fn&&fn(e)}catch(err){try{st("Action failed: "+(err&&err.message?err.message:String(err)),"bad")}catch(x){}}
+ });
+ parent.appendChild(b);return b
 }
 function pfTimeout(promise,ms,label){return new Promise(function(resolve,reject){var done=false,t=setTimeout(function(){if(done)return;done=true;reject(new Error(label||"Operation timed out."))},ms);Promise.resolve(promise).then(function(v){if(done)return;done=true;clearTimeout(t);resolve(v)},function(e){if(done)return;done=true;clearTimeout(t);reject(e)})})}
 function pfOpenLibraryDb(){
@@ -2184,16 +2270,15 @@ function renderLibrary(){
  var folderOpen=fid!=="all"?"Folder: "+pfFolderName(fid):"";var title=folderOpen||state.library.favoritesOnly?folderOpen||"Favorites":filter==="template"?"Templates":filter==="instruction"?"Saved instructions":filter==="folder"?"Folders":filter==="all"?"Everything":"Saved prompts";
  if($("libraryListTitle"))$("libraryListTitle").textContent=title;if($("libraryListSubtitle"))$("libraryListSubtitle").textContent=folderOpen?"Everything filed in this folder, ready to browse or move.":filter==="template"?"Reusable recipes you can adapt to new ideas.":filter==="instruction"?"Reusable directions you can add to any request in one tap.":filter==="folder"?"Your visual filing system for prompts and templates.":state.library.favoritesOnly?"The work you marked as worth keeping close.":"Your proven results, with their recipes and visual evidence.";
  if($("libraryAddButton")){var addLabel=state.library.favoritesOnly?"＋ Save prompt":filter==="template"?"＋ Template":filter==="instruction"?"＋ Instruction":filter==="folder"?"＋ Folder":filter==="prompt"?"＋ Prompt":folderOpen?"＋ Save prompt":"＋ Add";$("libraryAddButton").textContent=addLabel;
-  var addFn=function(){try{if(state.library.favoritesOnly||filter==="prompt"||folderOpen)return saveCurrentPrompt();if(filter==="template")return saveCurrentTemplate();if(filter==="instruction")return openInstructionEditor(null);if(filter==="folder")return createLibraryFolder();st("Choose a library section first.","warn")}catch(err){st("Could not start this action: "+(err&&err.message?err.message:String(err)),"bad")}};
-  var addBtn=$("libraryAddButton");addBtn.onclick=function(e){try{e.preventDefault();e.stopPropagation()}catch(x){}if(addBtn.__pfBusy)return;addBtn.__pfBusy=true;try{var r=addFn();if(r&&typeof r.then==="function")r.finally(function(){addBtn.__pfBusy=false});else addBtn.__pfBusy=false}catch(err){addBtn.__pfBusy=false;st("Could not start this action: "+(err&&err.message?err.message:String(err)),"bad")}};
+  // Action binding is installed once by bindLibraryInputs(); renderLibrary only updates the label.
  }
  if($("librarySort"))$("librarySort").value=state.library.sort||"updated";
  if($("libraryFolderSelect")){var fs=$("libraryFolderSelect");fs.innerHTML='<option value="all">All folders</option><option value="root">Unfiled</option>';state.library.items.filter(function(x){return x.type==="folder"}).sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(f){fs.insertAdjacentHTML("beforeend",'<option value="'+escapeHtml(f.id)+'">'+escapeHtml(f.name)+"</option>")});fs.value=state.library.folderId||"all"}
  if(!visible.length){$("libraryList").innerHTML='<div class="library-empty"><div class="library-empty-icon">'+(filter==="folder"?"▰":filter==="template"?"◇":filter==="instruction"?"✦":"▣")+'</div><strong>Nothing here yet</strong><span>Save a result, create a reusable template, or add a reusable instruction from this section.</span></div>';return}
  $("libraryList").innerHTML="";var frag=document.createDocumentFragment();visible.forEach(function(i){frag.appendChild(renderLibraryItem(i))});$("libraryList").appendChild(frag)
 }
-function renderLibraryFolderBar(){var bar=$("libraryFolderBar");bar.innerHTML="";function add(label,id,active,color){var b=document.createElement("button");b.type="button";b.textContent=label;b.className=active?"active":"";if(color)b.style.borderColor=color;b.onclick=function(e){try{if(e){e.preventDefault();e.stopPropagation()}}catch(x){}setLibraryFolder(id)};bar.appendChild(b)}add("All folders","all",state.library.folderId==="all");state.library.items.filter(function(i){return i.type==="folder"}).sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(f){add("▰ "+f.name,f.id,state.library.folderId===f.id,f.color)})}
-function renderLibraryItem(i){var wrap=document.createElement("div");wrap.className="library-item"+(i.favorite?" favorite":"");var typeLabel=i.type==="template"?"TEMPLATE":i.type==="folder"?"FOLDER":i.type==="instruction"?"INSTRUCTION":"PROMPT",created=i.createdAt?new Date(i.createdAt).toLocaleString():"",preview=i.type==="prompt"?(i.prompt||""):i.type==="template"?(i.pattern||i.basePrompt||""):i.type==="instruction"?(i.instruction||""):String(i.description||""),attach=i.attachments||[];var imageAtt=attach.find(function(a){return String(a.type||"").indexOf("image/")===0&&a.dataUrl});var visual=imageAtt?'<img class="library-thumb" src="'+escapeHtml(imageAtt.dataUrl)+'" alt="" loading="lazy">':i.type==="folder"?'<div class="library-folder-icon" style="--folder-color:'+escapeHtml(i.color||"#7c5cff")+';border-color:'+escapeHtml(i.color||"#7c5cff")+'">▰</div>':i.type==="instruction"?'<div class="instruction-icon">✦</div>':'<div class="library-folder-icon">'+(i.type==="template"?"◇":"▣")+'</div>';wrap.innerHTML='<div class="library-item-head"><div class="library-item-main">'+visual+'<div class="library-item-copy"><div class="library-item-title">'+escapeHtml(i.name||"Untitled")+'</div><div class="library-item-meta">'+typeLabel+' • '+escapeHtml(created)+(i.folderId?' • ▰ '+escapeHtml(pfFolderName(i.folderId)):"")+'</div></div></div><button type="button" class="favorite-star" aria-label="'+(i.favorite?'Remove from favorites':'Add to favorites')+'">'+(i.favorite?'★':'☆')+'</button></div>'+(i.description?'<div class="library-item-meta" style="margin-top:8px">'+escapeHtml(i.description)+"</div>":"")+(preview?'<div class="library-item-preview">'+escapeHtml(preview)+"</div>":"");if(i.variables&&i.variables.length){var v=document.createElement("div");v.className="library-item-meta";v.textContent="Variables: "+i.variables.map(function(x){return "{{"+x+"}}"}).join(", ");wrap.appendChild(v)}if(attach.length){var a=document.createElement("div");a.className="library-item-meta";a.style.marginTop="8px";a.textContent="Evidence: "+attach.length+" file"+(attach.length===1?"":"s");wrap.appendChild(a)}var star=wrap.querySelector(".favorite-star");if(star)star.onclick=function(e){try{if(e){e.preventDefault();e.stopPropagation()}}catch(x){}return toggleLibraryFavorite(i)};if(imageAtt){wrap.querySelector(".library-thumb").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();viewEvidenceAtIndex(i.id,attach.indexOf(imageAtt))})}var actions=document.createElement("div");actions.className="library-item-actions";if(i.type==="prompt"){buttonItem(actions,"Open",function(){loadSavedPrompt(i)});buttonItem(actions,"Edit",function(){openPromptEditor(i)});buttonItem(actions,"Move",function(){moveLibraryItem(i)});buttonItem(actions,"Duplicate",function(){duplicateLibraryItem(i)})}if(i.type==="template"){buttonItem(actions,"Use template",function(){openTemplateUseEditor(i)});buttonItem(actions,"Edit",function(){openTemplateEditor(i)});buttonItem(actions,"Move",function(){moveLibraryItem(i)})}if(i.type==="folder"){buttonItem(actions,"Open",function(){setLibraryFolder(i.id)});buttonItem(actions,"Rename",function(){openFolderEditor(i)})}if(i.type==="instruction"){buttonItem(actions,"Add to request",function(){addInstructionToRequest(i)});buttonItem(actions,"Edit",function(){openInstructionEditor(i)})}if(attach.length){buttonItem(actions,"Evidence",function(){viewLibraryEvidence(i)})}buttonItem(actions,"Delete",function(){deleteLibraryItem(i)});wrap.appendChild(actions);return wrap}
+function renderLibraryFolderBar(){var bar=$("libraryFolderBar");bar.innerHTML="";function add(label,id,active,color){var b=document.createElement("button");b.type="button";b.textContent=label;b.className=active?"active":"";if(color)b.style.borderColor=color;b.addEventListener("click",function(){setLibraryFolder(id)});bar.appendChild(b)}add("All folders","all",state.library.folderId==="all");state.library.items.filter(function(i){return i.type==="folder"}).sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(f){add("▰ "+f.name,f.id,state.library.folderId===f.id,f.color)})}
+function renderLibraryItem(i){var wrap=document.createElement("div");wrap.className="library-item"+(i.favorite?" favorite":"");var typeLabel=i.type==="template"?"TEMPLATE":i.type==="folder"?"FOLDER":i.type==="instruction"?"INSTRUCTION":"PROMPT",created=i.createdAt?new Date(i.createdAt).toLocaleString():"",revs=i.type==="prompt"?pfPromptRevisions(i):[],revText=i.type==="prompt"&&revs.length?" • V"+String(revs[revs.length-1].number||1):"",preview=i.type==="prompt"?(i.prompt||""):i.type==="template"?(i.pattern||i.basePrompt||""):i.type==="instruction"?(i.instruction||""):String(i.description||""),attach=i.attachments||[];var imageAtt=attach.find(function(a){return String(a.type||"").indexOf("image/")===0&&a.dataUrl});var visual=imageAtt?'<img class="library-thumb" src="'+escapeHtml(imageAtt.dataUrl)+'" alt="" loading="lazy">':i.type==="folder"?'<div class="library-folder-icon" style="--folder-color:'+escapeHtml(i.color||"#7c5cff")+';border-color:'+escapeHtml(i.color||"#7c5cff")+'">▰</div>':i.type==="instruction"?'<div class="instruction-icon">✦</div>':'<div class="library-folder-icon">'+(i.type==="template"?"◇":"▣")+'</div>';wrap.innerHTML='<div class="library-item-head"><div class="library-item-main">'+visual+'<div class="library-item-copy"><div class="library-item-title">'+escapeHtml(i.name||"Untitled")+'</div><div class="library-item-meta">'+typeLabel+' • '+escapeHtml(created)+revText+(i.folderId?' • ▰ '+escapeHtml(pfFolderName(i.folderId)):"")+'</div></div></div><button type="button" class="favorite-star" aria-label="'+(i.favorite?'Remove from favorites':'Add to favorites')+'">'+(i.favorite?'★':'☆')+'</button></div>'+(i.description?'<div class="library-item-meta" style="margin-top:8px">'+escapeHtml(i.description)+"</div>":"")+(preview?'<div class="library-item-preview">'+escapeHtml(preview)+"</div>":"");if(i.variables&&i.variables.length){var v=document.createElement("div");v.className="library-item-meta";v.textContent="Variables: "+i.variables.map(function(x){return "{{"+x+"}}"}).join(", ");wrap.appendChild(v)}if(attach.length){var a=document.createElement("div");a.className="library-item-meta";a.style.marginTop="8px";a.textContent="Evidence: "+attach.length+" file"+(attach.length===1?"":"s");wrap.appendChild(a)}var star=wrap.querySelector(".favorite-star");if(star)star.addEventListener("click",function(){return toggleLibraryFavorite(i)});if(imageAtt){wrap.querySelector(".library-thumb").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();viewEvidenceAtIndex(i.id,attach.indexOf(imageAtt))})}var actions=document.createElement("div");actions.className="library-item-actions";if(i.type==="prompt"){buttonItem(actions,"Open",function(){loadSavedPrompt(i)});buttonItem(actions,"Edit",function(){openPromptEditor(i)});buttonItem(actions,"Add Version",function(){openAddPromptVersion(i)});buttonItem(actions,"Versions",function(){viewPromptVersions(i)});buttonItem(actions,"Move",function(){moveLibraryItem(i)});buttonItem(actions,"Duplicate",function(){duplicateLibraryItem(i)})}if(i.type==="template"){buttonItem(actions,"Use template",function(){openTemplateUseEditor(i)});buttonItem(actions,"Edit",function(){openTemplateEditor(i)});buttonItem(actions,"Move",function(){moveLibraryItem(i)})}if(i.type==="folder"){buttonItem(actions,"Open",function(){setLibraryFolder(i.id)});buttonItem(actions,"Rename",function(){openFolderEditor(i)})}if(i.type==="instruction"){buttonItem(actions,"Add to request",function(){addInstructionToRequest(i)});buttonItem(actions,"Edit",function(){openInstructionEditor(i)})}if(attach.length){buttonItem(actions,"Evidence",function(){viewLibraryEvidence(i)})}buttonItem(actions,"Delete",function(){deleteLibraryItem(i)});wrap.appendChild(actions);return wrap}
 function openLibraryEditor(title,subtitle,body,actions){var modal=$("libraryEditorModal");$("libraryEditorTitle").textContent=title;$("libraryEditorSubtitle").textContent=subtitle||"";$("libraryEditorBody").innerHTML=body;$("libraryEditorActions").innerHTML="";(actions||[]).forEach(function(a){buttonItem($("libraryEditorActions"),a.label,a.fn)});modal.classList.remove("hidden");modal.setAttribute("aria-hidden","false");modal.style.pointerEvents="auto";setTimeout(function(){var first=modal.querySelector("input,textarea,select,button");if(first)first.focus({preventScroll:true})},40)}
 function closeLibraryEditor(){$("libraryEditorModal").classList.add("hidden");$("libraryEditorModal").setAttribute("aria-hidden","true");state.library.editor=null}
 function toggleLibraryFavorite(i){i.favorite=!i.favorite;i.updatedAt=pfNow();pfDbPut(i).then(refreshLibrary).catch(function(e){i.favorite=!i.favorite;st("Could not update favorite: "+e.message,"bad")})}
@@ -2222,6 +2307,143 @@ function pfSmartSavedName(kind,existing){
 }
 function openPromptEditor(existing){var isEdit=!!existing,rec=existing||{},body='<label>Name</label><input id="promptEditName" type="text" value="'+escapeHtml(rec.name||pfSmartSavedName("prompt",rec))+'"><label>Why keep this?</label><textarea id="promptEditDescription" style="min-height:105px" placeholder="What did this prompt produce? What do you like about it?">'+escapeHtml(rec.description||"")+'</textarea><label>Folder</label><select id="promptEditFolder">'+libraryFolderOptions(rec.folderId)+'</select><label>Evidence / result files</label><input id="promptEditEvidence" type="file" accept="image/png,image/jpeg,image/webp,text/plain,text/markdown,application/json" multiple><div class="template-help">'+(isEdit?"Add more evidence; existing evidence stays attached.":"Attach the image or text this prompt produced so you can remember what actually worked.")+'</div><div class="note">The saved record keeps the exact final prompt and its complete compiler recipe: mode, enhancement, content, safety, target, locks, visual/audio controls, request direction and response behavior.</div>';
  openLibraryEditor(isEdit?"Edit saved prompt":"Save prompt to Library",isEdit?"Update its name, notes, folder or add evidence.":"Save the exact result together with the recipe and evidence.",body,[{label:"Cancel",fn:closeLibraryEditor},{label:isEdit?"Save changes":"Save prompt",fn:function(){savePromptFromEditor(existing)}}]);}
+function pfCloneJson(value){try{return JSON.parse(JSON.stringify(value))}catch(e){return value}}
+function pfPromptRevisionFromRecord(rec,number,source){
+ var snap=rec&&rec.snapshot?pfCloneJson(rec.snapshot):{};
+ return {id:pfId("revision"),number:number,createdAt:pfNow(),source:source||"saved",prompt:String(rec&&rec.prompt||""),negative:String(rec&&rec.negative||""),idea:String(rec&&rec.idea||""),snapshot:snap};
+}
+function pfPromptRevisions(rec){
+ if(rec&&Array.isArray(rec.revisions)&&rec.revisions.length)return rec.revisions.slice().sort(function(a,b){return Number(a.number||0)-Number(b.number||0)});
+ if(!rec)return [];
+ return [{id:pfId("revision-view"),number:1,createdAt:rec.updatedAt||rec.createdAt||pfNow(),source:"original saved prompt",prompt:String(rec.prompt||""),negative:String(rec.negative||""),idea:String(rec.idea||""),snapshot:pfCloneJson(rec.snapshot||{})}];
+}
+function pfRecordPromptRevision(rec,source){
+ var history=pfPromptRevisions(rec),next=(history.reduce(function(m,x){return Math.max(m,Number(x.number)||0)},0)+1);
+ var current=pfPromptRevisionFromRecord(rec,next,source||"saved");
+ // If this is an older record with no persisted history, the synthesized v1 is now made durable.
+ if(!Array.isArray(rec.revisions)||!rec.revisions.length)history=history.map(function(x){return pfCloneJson(x)});
+ rec.revisions=history.concat([current]);
+ rec.revisionCount=rec.revisions.length;
+ rec.currentRevision=next;
+ return rec;
+}
+function pfRecipeRevisionSummary(s){
+ s=s||{};var parts=[];
+ if(s.mode)parts.push("Mode: "+s.mode);
+ if(s.level)parts.push("Enhancement: "+s.level);
+ if(s.target)parts.push("Target: "+s.target);
+ if(s.content)parts.push("Content: "+s.content);
+ if(s.safetyMode)parts.push("Safety: "+s.safetyMode);
+ if(s.requestStructure)parts.push("Structure: "+s.requestStructure);
+ if(s.responseStyle)parts.push("Response style: "+s.responseStyle);
+ if(s.responseLength)parts.push("Response length: "+s.responseLength);
+ if(s.requestDirection)parts.push("Request direction: "+s.requestDirection);
+ var locks=Array.isArray(s.locks)?s.locks:[];if(locks.length)parts.push("Locked details: "+locks.join("; "));
+ var visual=s.visual||{};Object.keys(visual).forEach(function(k){if(visual[k]&&visual[k]!=="Auto")parts.push(k+": "+visual[k])});
+ var audio=s.audio||{};Object.keys(audio).forEach(function(k){if(audio[k]&&audio[k]!=="Auto")parts.push(k+": "+audio[k])});
+ return parts.length?parts.join("\n"):"No saved recipe settings were available for this revision.";
+}
+function versionSourceLabel(r){return r&&r.source?String(r.source):"saved"}
+function revisionByNumber(rec,n){return pfPromptRevisions(rec).find(function(r){return Number(r.number)===Number(n)})||null}
+function addVersionFromForge(){
+ var forgePrompt=String(state.prompt||"").trim();
+ if(!forgePrompt){st("Forge a result first, then add it as a version.","warn");return}
+ var prompts=(state.library.items||[]).filter(function(x){return x.type==="prompt"}).sort(function(a,b){
+   var currentA=state.library.currentPromptId===a.id,currentB=state.library.currentPromptId===b.id;
+   return Number(currentB)-Number(currentA)||String(b.updatedAt||b.createdAt||"").localeCompare(String(a.updatedAt||a.createdAt||""));
+ });
+ if(!prompts.length){
+   openLibraryEditor("Create Version 1","There are no saved prompts yet. Save the current Forge result as your first Library prompt.",
+     '<div class="note"><strong>Version 1</strong> will be created from the current Forge result. Later, this same prompt will let you add Version 2, Version 3 and so on without creating duplicate Library entries.</div>',
+     [{label:"Cancel",fn:closeLibraryEditor},{label:"Create Version 1",fn:function(){closeLibraryEditor();openPromptEditor(null)}}]);
+   return;
+ }
+ var cards=prompts.map(function(i){
+   var revs=pfPromptRevisions(i),latest=revs.length?revs[revs.length-1]:null;
+   var isCurrent=state.library.currentPromptId===i.id;
+   return '<button type="button" class="library-item" data-add-version-prompt="'+escapeHtml(i.id)+'" style="text-align:left;width:100%">'+
+     '<div class="library-item-head"><div><div class="library-item-title">'+escapeHtml(i.name||"Untitled")+(isCurrent?' <span class="badge">Current</span>':'')+'</div>'+
+     '<div class="library-item-meta">'+escapeHtml(String(revs.length?"V"+Number(latest.number||revs.length):"V1"))+' • '+escapeHtml(String(i.updatedAt||i.createdAt?new Date(i.updatedAt||i.createdAt).toLocaleString():""))+'</div></div></div>'+
+     '<div class="library-item-preview">'+escapeHtml(String(i.prompt||"").slice(0,240))+(String(i.prompt||"").length>240?"…":"")+'</div>'+
+     '<div class="note" style="margin-top:7px">Add the current Forge result as the next revision of this prompt.</div>'+
+     '</button>';
+ }).join("");
+ var createNew='<button type="button" id="createVersionNewPrompt" class="primary" style="width:100%;min-height:46px">＋ Create new prompt — Version 1</button>';
+ var body='<div class="note"><strong>Current Forge result</strong> is the source. Choose where this result belongs.</div>'+
+   '<div class="note" style="margin-top:7px"><strong>Add to existing prompt</strong><br>Select one saved prompt below. The current Forge result becomes the next revision of that same Library item.</div>'+
+   '<div class="library-list">'+cards+'</div>'+
+   '<div class="note" style="margin-top:12px"><strong>Or start a new prompt</strong><br>This creates a new Library prompt with the current Forge result as Version 1.</div>'+createNew;
+ openLibraryEditor("Version Control","Choose an existing prompt or start a new one.",body,[{label:"Cancel",fn:closeLibraryEditor}]);
+ var newBtn=$("createVersionNewPrompt");
+ if(newBtn)newBtn.addEventListener("click",function(){closeLibraryEditor();openPromptEditor(null)});
+ document.querySelectorAll("[data-add-version-prompt]").forEach(function(btn){
+   reliableTap(btn,function(){
+     var i=state.library.items.find(function(x){return x.id===btn.getAttribute("data-add-version-prompt")});
+     if(!i)return;
+     closeLibraryEditor();
+     openAddPromptVersion(i,true);
+   });
+ });
+}
+function openAddPromptVersion(i,forceForge){
+ var forgePrompt=String(state.prompt||"").trim(),hasForge=!!forgePrompt,currentMatches=hasForge&&state.library&&state.library.currentPromptId===i.id;
+ var sourceMode=forceForge&&hasForge?"forge":(currentMatches?"forge":"saved");
+ var sourcePrompt=sourceMode==="forge"?forgePrompt:String(i.prompt||"");
+ var sourceNegative=sourceMode==="forge"?String(state.negative||$("negative").textContent||""):String(i.negative||"");
+ var sourceIdea=sourceMode==="forge"?String($("idea")?$("idea").value||"":""):String(i.idea||"");
+ var sourceSnapshot=sourceMode==="forge"?pfCurrentSnapshot():pfCloneJson(i.snapshot||{});
+ var next=(pfPromptRevisions(i).reduce(function(m,r){return Math.max(m,Number(r.number)||0)},0)+1);
+ var sourceControl=hasForge?'<label>Version source</label><select id="versionSource"><option value="forge" '+(sourceMode==="forge"?"selected":"")+'>Current Forge result — newest</option><option value="saved" '+(sourceMode==="saved"?"selected":"")+'>Saved current revision</option></select><div class="note">For your normal workflow, leave <b>Current Forge result — newest</b> selected. That captures what is currently in Forge, including its current recipe.</div>':'';
+ var body='<div class="note">This creates <b>Revision '+next+'</b> inside this same Library prompt. It will not create a second prompt entry. Your older revisions remain untouched.</div>'+
+   sourceControl+
+   '<label>Version note <span class="muted">optional</span></label><input id="versionNote" type="text" maxlength="120" placeholder="e.g. Changed lighting and camera angle">'+
+   '<label>Prompt for this version</label><textarea id="versionPrompt" style="min-height:240px;font-size:14px;line-height:1.5">'+escapeHtml(sourcePrompt)+'</textarea>'+
+   '<label>Negative prompt</label><textarea id="versionNegative" style="min-height:90px;font-size:13px">'+escapeHtml(sourceNegative)+'</textarea>'+
+   "<div class=\"note\">The selected source's complete recipe is captured with the version so you can reproduce it later.</div>";
+ openLibraryEditor("Add prompt version",i.name||"Saved prompt",body,[{label:"Cancel",fn:closeLibraryEditor},{label:"Save Version "+next,fn:function(){
+   var prompt=String($("versionPrompt").value||"").trim(),negative=String($("versionNegative").value||"").trim(),note=String($("versionNote").value||"").trim();
+   if(!prompt){st("Enter the prompt for this version.","warn");$("versionPrompt").focus();return}
+   var rec=i,now=pfNow();rec.prompt=prompt;rec.negative=negative;rec.idea=sourceIdea;rec.snapshot=pfCloneJson(sourceSnapshot);rec.updatedAt=now;pfRecordPromptRevision(rec,note?("Manual version — "+note):"Manual version");
+   return pfDbPut(rec).then(function(saved){var idx=state.library.items.findIndex(function(x){return x.id===saved.id});if(idx>=0)state.library.items[idx]=saved;else state.library.items.push(saved);closeLibraryEditor();renderLibrary();st("Revision "+next+" added to "+saved.name+".","ok")}).catch(function(e){st("Could not save version: "+e.message,"bad")});
+ }}]);
+ if(hasForge&&$("versionSource"))$("versionSource").addEventListener("change",function(){
+   sourceMode=this.value;
+   sourcePrompt=sourceMode==="forge"?String(state.prompt||"").trim():String(i.prompt||"");
+   sourceNegative=sourceMode==="forge"?String(state.negative||$("negative").textContent||""):String(i.negative||"");
+   sourceIdea=sourceMode==="forge"?String($("idea")?$("idea").value||"":""):String(i.idea||"");
+   sourceSnapshot=sourceMode==="forge"?pfCurrentSnapshot():pfCloneJson(i.snapshot||{});
+   $("versionPrompt").value=sourcePrompt;$("versionNegative").value=sourceNegative;
+ });
+ setTimeout(function(){if($("versionPrompt"))$("versionPrompt").focus({preventScroll:true})},40);
+}
+function usePromptRevision(i,r){
+ var snap=pfCloneJson(r.snapshot||{});state.mode=snap.mode||i.mode||"image";setMode(state.mode);state.prompt=String(r.prompt||i.prompt||"");$("idea").value=String(r.idea||snap.idea||i.idea||"");$("output").textContent=state.prompt;$("negative").textContent=String(r.negative||snap.negative||i.negative||"No negative prompt.");if(Object.keys(snap).length)applyTemplateRecipe({recipe:{snapshot:snap}});state.library.currentPromptId=i.id;closeLibraryEditor();closeLibrary();st("Revision "+String(r.number||"")+" loaded into Forge. Your Library history was not changed.","ok")
+}
+function comparePromptVersions(i,aNum,bNum){
+ var revs=pfPromptRevisions(i);var a=revisionByNumber(i,aNum)||revs[0],b=revisionByNumber(i,bNum)||revs[revs.length-1];
+ if(!a||!b){st("Not enough revisions to compare.","warn");return}
+ var same=String(a.prompt||"")===String(b.prompt||""),recipeA=pfRecipeRevisionSummary(a.snapshot||{}),recipeB=pfRecipeRevisionSummary(b.snapshot||{});
+ var body='<div class="note">Comparison is read-only. Your saved prompt is not changed by comparing versions.</div><div class="version-compare"><div><strong>Revision '+escapeHtml(String(a.number))+'</strong><div class="version-note">'+escapeHtml(versionSourceLabel(a))+'</div><textarea readonly>'+escapeHtml(a.prompt||"")+'</textarea></div><div><strong>Revision '+escapeHtml(String(b.number))+'</strong><div class="version-note">'+escapeHtml(versionSourceLabel(b))+'</div><textarea readonly>'+escapeHtml(b.prompt||"")+'</textarea></div></div>'+
+   '<div class="grid" style="margin-top:9px"><details><summary><strong>Recipe — V'+escapeHtml(String(a.number))+'</strong></summary><pre class="output version-recipe">'+escapeHtml(recipeA)+'</pre></details><details><summary><strong>Recipe — V'+escapeHtml(String(b.number))+'</strong></summary><pre class="output version-recipe">'+escapeHtml(recipeB)+'</pre></details></div>'+
+   '<div class="note">'+(same?"The prompt text is identical in both revisions. Check the recipe snapshots for changed settings.":"The prompt text differs between these revisions.")+"</div>";
+ openLibraryEditor("Compare versions",i.name||"Saved prompt",body,[{label:"Back to Versions",fn:function(){viewPromptVersions(i)}},{label:"Close",fn:closeLibraryEditor}]);
+}
+function viewPromptVersions(i){
+ var revisions=pfPromptRevisions(i);var newest=revisions.length?revisions[revisions.length-1]:null;
+ var options=revisions.map(function(r){return '<option value="'+Number(r.number)+'">Revision '+Number(r.number)+'</option>'}).join("");
+ var cards=revisions.slice().reverse().map(function(r,idx){
+  var label="Revision "+(Number(r.number)||idx+1),date=r.createdAt?new Date(r.createdAt).toLocaleString():"Unknown date";
+  return '<section class="version-card"><div class="version-card-head"><strong>'+escapeHtml(label)+(newest&&Number(newest.number)===Number(r.number)?" • Current":"")+'</strong><span class="muted">'+escapeHtml(date)+'</span></div><div class="version-note">'+escapeHtml(versionSourceLabel(r))+'</div><div class="library-item-preview" style="margin-top:7px">'+escapeHtml(String(r.prompt||"").slice(0,300))+(String(r.prompt||"").length>300?"…":"")+'</div><div class="version-card-actions"><button type="button" data-use-revision="'+Number(r.number)+'">Use this version</button><button type="button" data-compare-revision="'+Number(r.number)+'">Compare from here</button></div><details style="margin-top:7px"><summary style="cursor:pointer;font-weight:800">Recipe snapshot</summary><pre class="output version-recipe">'+escapeHtml(pfRecipeRevisionSummary(r.snapshot||{}))+'</pre></details></section>';
+ }).join("");
+ var body='<div class="note">One Library prompt can contain many immutable revisions. Adding a version never creates another Library item.</div>';
+ if(revisions.length>=2)body+='<div class="version-compare" style="margin-bottom:10px"><div><label>Compare</label><select id="compareA">'+options+'</select></div><div><label>With</label><select id="compareB">'+options+'</select></div></div><button type="button" id="compareVersionsButton" class="primary" style="width:100%;min-height:46px">Compare selected revisions</button>';
+ body+='<div class="version-control-list">'+cards+'</div>';
+ openLibraryEditor("Prompt versions",i.name||"Saved prompt",body,[{label:"Close",fn:closeLibraryEditor}]);
+ if($("compareVersionsButton"))$("compareVersionsButton").addEventListener("click",function(){comparePromptVersions(i,Number($("compareA").value),Number($("compareB").value))});
+ var ca=$("compareA"),cb=$("compareB");if(ca&&cb&&revisions.length>=2){ca.value=String(revisions[0].number);cb.value=String(revisions[revisions.length-1].number)}
+ document.querySelectorAll("[data-use-revision]").forEach(function(btn){btn.addEventListener("click",function(){var r=revisionByNumber(i,Number(btn.getAttribute("data-use-revision")));if(r)usePromptRevision(i,r)})});
+ document.querySelectorAll("[data-compare-revision]").forEach(function(btn){btn.addEventListener("click",function(){var r=Number(btn.getAttribute("data-compare-revision")),target=revisions.length?Number(revisions[revisions.length-1].number):r;if(r!==target)comparePromptVersions(i,r,target);else if(revisions.length>1)comparePromptVersions(i,r,Number(revisions[0].number));})});
+}
 function savePromptFromEditor(existing){
  var saveBtn=document.querySelector("#libraryEditorActions button:last-child");
  if(saveBtn){saveBtn.disabled=true;saveBtn.textContent=existing?"Saving changes…":"Saving prompt…"}
@@ -2229,7 +2451,7 @@ function savePromptFromEditor(existing){
  if(!name){if(saveBtn){saveBtn.disabled=false;saveBtn.textContent=existing?"Save changes":"Save prompt"}st("Give the saved prompt a name.","warn");return}
  var description=$("promptEditDescription").value.trim(),fid=$("promptEditFolder").value||"root",input=$("promptEditEvidence"),files=Array.prototype.slice.call(input&&input.files?input.files:[]);if(!files.length){var mainEvidence=$("evidenceFiles");if(mainEvidence&&mainEvidence.files)files=Array.prototype.slice.call(mainEvidence.files)}
  if(files.length>5||files.reduce(function(sum,f){return sum+f.size},0)>20*1024*1024){if(saveBtn){saveBtn.disabled=false;saveBtn.textContent=existing?"Save changes":"Save prompt"}st("Choose up to 5 new evidence files and keep them under 20 MB total.","warn");return}
- return Promise.all(files.map(pfCaptureAttachment)).then(function(atts){var rec=existing||{id:pfId("prompt"),type:"prompt",createdAt:pfNow(),attachments:[]};rec.name=name;rec.description=description;rec.updatedAt=pfNow();rec.folderId=fid;rec.mode=state.mode;rec.idea=String($("idea").value||"");rec.prompt=state.prompt;rec.negative=state.negative||$("negative").textContent||"";rec.snapshot=pfCurrentSnapshot();rec.attachments=(rec.attachments||[]).concat(atts.filter(Boolean));return pfDbPut(rec)}).then(function(){closeLibraryEditor();st(existing?"Saved prompt updated.":"Prompt saved with its recipe and evidence.","ok");return refreshLibrary()}).catch(function(e){if(saveBtn){saveBtn.disabled=false;saveBtn.textContent=existing?"Save changes":"Save prompt"}st("Could not save: "+(e&&e.message?e.message:String(e)),"bad")})
+ return Promise.all(files.map(pfCaptureAttachment)).then(function(atts){var rec=existing||{id:pfId("prompt"),type:"prompt",createdAt:pfNow(),attachments:[]};rec.name=name;rec.description=description;rec.updatedAt=pfNow();rec.folderId=fid;rec.mode=state.mode;rec.idea=String($("idea").value||"");rec.prompt=state.prompt;rec.negative=state.negative||$("negative").textContent||"";rec.snapshot=pfCurrentSnapshot();rec.attachments=(rec.attachments||[]).concat(atts.filter(Boolean));pfRecordPromptRevision(rec,existing?"saved prompt updated":"original save");return pfDbPut(rec)}).then(function(saved){state.library.currentPromptId=saved.id;closeLibraryEditor();st(existing?"Saved prompt updated.":"Prompt saved with its recipe and evidence.","ok");return refreshLibrary()}).catch(function(e){if(saveBtn){saveBtn.disabled=false;saveBtn.textContent=existing?"Save changes":"Save prompt"}st("Could not save: "+(e&&e.message?e.message:String(e)),"bad")})
 }
 function saveCurrentPrompt(){if(!state.prompt){st("Forge a result first, then save it.","warn");return}openPromptEditor(null)}
 function duplicateLibraryItem(i){var copy=Object.assign({},i,{id:pfId(i.type),name:(i.name||"Untitled")+" (copy)",createdAt:pfNow(),updatedAt:pfNow()});copy.attachments=(i.attachments||[]).map(function(a){return Object.assign({},a,{id:pfId("att")})});pfDbPut(copy).then(refreshLibrary).catch(function(e){st("Duplicate failed: "+e.message,"bad")})}
@@ -2290,6 +2512,7 @@ function pfLocateTemplateSpan(pattern,exactText,context,preferredStart){var hits
 function pfApplyTemplateAIVariables(data){var area=$("templatePattern");if(!area)return;var pattern=area.value,occupied=pfTemplateExistingRanges(pattern),accepted=[],vars=[];(data||[]).forEach(function(v){if(!v.name||!v.exactText||/\{\{|\}\}/.test(v.exactText))return;var span=pfLocateTemplateSpan(pattern,v.exactText,v.context,v.start);if(!span||span.value.length>180||span.value.length<2)return;if(occupied.some(function(r){return pfTemplateOverlap(span,r)}))return;if(vars.some(function(x){return x.name===v.name}))return;span.name=v.name;span.meta=v;accepted.push(span);occupied.push(span);vars.push(v)});if(!accepted.length){st("The AI could not safely map any new variables. Nothing was changed.","warn");return}accepted.sort(function(a,b){return b.start-a.start});accepted.forEach(function(x){pattern=pfTemplateReplaceSpan(pattern,x,x.name)});area.value=pattern;state.library.editor=state.library.editor||{};state.library.editor.aiSuggestions=vars;state.library.editor.variableMeta=state.library.editor.variableMeta||{};vars.forEach(function(v){state.library.editor.variableMeta[v.name]={example:v.example||v.exactText,label:v.label||templateVariableLabel(v.name),description:v.reason||templateVariableDescription(v.name),type:v.type||((v.choices||[]).length?"choice":"text"),choices:(v.choices||[]),required:!!v.required}});refreshTemplateVariableEditor();var note=$("templateAIStatus");if(note)note.textContent="✓ AI mapped "+vars.length+" variable"+(vars.length===1?"":"s")+" at their original sentence locations. Review the compact controls below.";st("AI mapped "+vars.length+" variables and preserved their original positions.","ok")}
 function analyzeTemplateWithAI(){var area=$("templatePattern"),status=$("templateAIStatus"),btn=$("templateAIAnalyzeBtn");if(!area)return;if(apiAccess()==="off"){st("AI template analysis needs Connected AI. Enable it in Settings first.","warn");return}var model=$("aiModel")&&$("aiModel").value||localStorage.getItem("pf22_aiModel");if(!model){st("Choose a text model in Settings first.","warn");return}var max=Number($("maxCalls")&&$("maxCalls").value||localStorage.getItem("pf22_maxCalls")||5),used=Number(localStorage.getItem("pf22_apiCalls")||0);if(max>0&&used>=max){st("AI request limit reached. Increase the limit or reset the counter.","warn");return}if(apiAccess()==="ask"&&!window.confirm("Ask your connected text model to map reusable variables in this template? This uses one AI request. Continue?")){return}var pattern=area.value,idea=String($("idea")?$("idea").value:"").trim(),existing=templateExtractVariables(pattern);var system="You are Prompt Forge's semantic template architect. Analyze a successful finished prompt and identify reusable variables for adapting it to new subjects. Every exact_text must already exist verbatim in the supplied template. The replacement {{name}} must fit the same grammatical slot without moving the variable to another sentence. Do not select arbitrary words. Prefer meaningful semantic units such as character identity, source work, sex, age, appearance, hair, eyes, makeup, lips, fingernails, toenails, clothing, footwear, accessories, pose, action, interaction, location, environment, framing, camera, lighting, mood and atmosphere. Keep fixed prose fixed when it is not genuinely reusable. Do not duplicate existing placeholders. Return ONLY valid JSON: {\"variables\":[{\"name\":\"snake_case\",\"label\":\"Human label\",\"exact_text\":\"verbatim span\",\"context\":\"short surrounding sentence\",\"reason\":\"why reusable\",\"example\":\"current value\",\"choices\":[\"choice 1\",\"choice 2\"],\"type\":\"choice or text\",\"required\":false,\"confidence\":95}]}. Only provide choices when discrete alternatives are genuinely useful. Never rewrite the template.";var user="SUCCESSFUL TEMPLATE:\n"+pattern+"\n\nORIGINAL IDEA (context only):\n"+idea+"\n\nEXISTING PLACEHOLDERS TO KEEP FIXED:\n"+(existing.length?existing.join(", "):"none")+"\n\nReturn the JSON map.";if(btn){btn.disabled=true;btn.textContent="Analyzing with AI…"}if(status)status.textContent="Your selected text model is judging the semantic structure…";var body={model:model,messages:[{role:"system",content:system},{role:"user",content:user}],stream:false,temperature:0.05,max_tokens:3500},headers=apiHeaders();headers["Content-Type"]="application/json";headers["Accept"]="application/json";if($("routeProvider")&&$("routeProvider").value)headers["X-Provider"]=$("routeProvider").value;if($("billingMode")&&$("billingMode").value&&$("billingMode").value!=="default")headers["X-Billing-Mode"]=$("billingMode").value;if($("memory")&&$("memory").checked)headers["memory"]="true";fetchJSON(apiBase()+"/chat/completions",{method:"POST",headers:headers,body:JSON.stringify(body)},180000).then(function(d){var raw=d&&d.choices&&d.choices[0]&&d.choices[0].message?d.choices[0].message.content:"";if(!raw&&d&&d.output_text)raw=d.output_text;if(!raw)throw new Error("The model returned no template analysis.");localStorage.setItem("pf22_apiCalls",String(used+1));updateUsage();return pfParseTemplateAI(raw)}).then(function(vars){if(status)status.textContent="AI returned "+vars.length+" semantic candidates. Validating exact locations…";pfApplyTemplateAIVariables(vars)}).catch(function(e){if(status)status.textContent="AI analysis failed: "+e.message;st("AI template analysis failed: "+e.message,"bad")}).finally(function(){if(btn){btn.disabled=false;btn.textContent="✦ Ask AI to map variables"}})}
 
+function editTemplate(existing){return openTemplateEditor(existing)}
 function openTemplateEditor(existing){
  var rec=existing||{},pattern=rec.pattern||templatePatternFromCurrent(),suggestions=smartTemplateSuggestions(),meta={};(rec.variableMeta||[]).forEach(function(x){meta[x.name]={example:x.example||"",label:x.label||x.name,description:x.description||templateVariableDescription(x.name),type:x.type||"text",choices:x.choices||[],required:!!x.required}});suggestions.forEach(function(x){if(!meta[x.name])meta[x.name]={example:x.value,description:templateVariableDescription(x.name),type:"text",choices:[],required:false}});state.library.editor={existing:existing||null,variableMeta:meta,suggestions:suggestions};
  var sugg=suggestions.length?'<div class="suggestion-list">'+suggestions.map(function(x,n){return '<div class="suggestion"><div><strong>{{'+escapeHtml(x.name)+'</strong><small>'+escapeHtml(x.reason)+': '+escapeHtml(x.value)+'</small></div><button type="button" class="template-suggest-btn" data-suggestion="'+n+'">Use detected</button></div>'}).join("")+"</div>":'<div class="muted">No strong detected variables. You can still use the full variable catalog or select any text and make your own placeholder.</div>';
@@ -2337,12 +2560,91 @@ function openTemplateUseEditor(i){
 
 function useTemplate(i){openTemplateUseEditor(i)}
 function applyTemplateRecipe(i){var r=i.recipe&&i.recipe.snapshot;if(!r)return;state.level=r.level||state.level;state.lore=r.lore||state.lore;["target","content","safetyMode","requestDirection","requestStructure","responseStyle","responseLength"].forEach(function(id){if($(id)&&r[id]!==undefined)$(id).value=r[id]});if(r.visual)Object.keys(r.visual).forEach(function(k){if($(k))$(k).value=r.visual[k]});if(r.audio)Object.keys(r.audio).forEach(function(k){if($(k))$(k).value=r.audio[k]});if(r.locks){state.locks=r.locks.slice();localStorage.setItem("pf24_locks",JSON.stringify(state.locks));renderLocks()}if(i.recipe&&i.recipe.customSystem!==undefined&&$("customSystem"))$("customSystem").value=i.recipe.customSystem;if($("nativeRules")&&i.recipe&&i.recipe.nativeRules!==undefined)$("nativeRules").checked=!!i.recipe.nativeRules;$("levelPreserve").classList.toggle("active",state.level==="preserve");$("levelPro").classList.toggle("active",state.level==="professional");$("levelDirector").classList.toggle("active",state.level==="director")}
-function loadSavedPrompt(i){state.mode=i.mode||"image";setMode(state.mode);state.prompt=i.prompt||"";$("idea").value=i.idea||"";$("output").textContent=state.prompt;$("negative").textContent=i.negative||"No negative prompt.";if(i.snapshot)applyTemplateRecipe({recipe:{snapshot:i.snapshot}});closeLibrary();st("Loaded saved prompt: "+i.name,"ok")}
+function loadSavedPrompt(i){state.library.currentPromptId=i.id;state.mode=i.mode||"image";setMode(state.mode);state.prompt=i.prompt||"";$("idea").value=i.idea||"";$("output").textContent=state.prompt;$("negative").textContent=i.negative||"No negative prompt.";if(i.snapshot)applyTemplateRecipe({recipe:{snapshot:i.snapshot}});closeLibrary();st("Loaded saved prompt: "+i.name,"ok")}
 function viewLibraryEvidence(i){var atts=i.attachments||[];if(!atts.length){st("No evidence attached.","warn");return}var cards=atts.map(function(a,idx){var isImg=String(a.type||"").indexOf("image/")===0;return '<div class="evidence-card"><strong>'+escapeHtml(a.name)+'</strong><div class="muted">'+escapeHtml(a.type||"file")+' • '+Math.max(1,Math.round((a.size||0)/1024))+" KB</div>"+(isImg&&a.dataUrl?'<img class="evidence-preview" src="'+escapeHtml(a.dataUrl)+'" alt="Saved evidence preview" loading="lazy">':"")+ '<button type="button" style="margin-top:8px;width:100%" data-evidence-index="'+idx+'">Open full view</button></div>'}).join("");openLibraryEditor("Saved evidence",i.name||"Evidence",'<div class="evidence-grid">'+cards+'</div>',[{label:"Close",fn:closeLibraryEditor}]);document.querySelectorAll("[data-evidence-index]").forEach(function(b){reliableTap(b,function(){viewEvidenceAtIndex(i.id,Number(b.getAttribute("data-evidence-index")))})});state.library.evidenceItem=i}
 function viewEvidenceAtIndex(id,idx){var i=state.library.items.find(function(x){return x.id===id}),a=i&&i.attachments&&i.attachments[idx];if(!a){st("Evidence not found.","warn");return}if(String(a.type||"").indexOf("image/")===0&&a.dataUrl){openLibraryEditor("Evidence preview",a.name||"Image",'<img class="evidence-preview" src="'+escapeHtml(a.dataUrl)+'" alt="'+escapeHtml(a.name||"Saved evidence")+'">',[{label:"Close",fn:closeLibraryEditor}]);return}if(a.dataUrl){var blob=pfDataUrlToBlob(a.dataUrl,a.type);if(blob&&blob.text){blob.text().then(function(text){openLibraryEditor("Evidence text",a.name||"Text",'<pre class="output evidence-text-preview">'+escapeHtml(text)+'</pre>',[{label:"Close",fn:closeLibraryEditor}])}).catch(function(e){st("Could not read evidence: "+e.message,"bad")});return} }st("This evidence cannot be opened in this browser session.","warn")}
-function bindLibraryInputs(){if($("librarySearch"))$("librarySearch").addEventListener("input",function(){state.library.query=this.value;renderLibrary()});if($("libraryFilter"))$("libraryFilter").addEventListener("change",function(){state.library.filter=this.value;state.library.folderId="all";state.library.favoritesOnly=false;renderLibrary()});if($("librarySort"))$("librarySort").addEventListener("change",function(){state.library.sort=this.value;renderLibrary()});if($("libraryFolderSelect"))$("libraryFolderSelect").addEventListener("change",function(){setLibraryFolder(this.value)});var nav={libraryNavPrompts:"prompt",libraryNavTemplates:"template",libraryNavInstructions:"instruction",libraryNavFolders:"folder",libraryNavFavorites:"favorite"};Object.keys(nav).forEach(function(id){var el=$(id);if(el&&!el.dataset.pfBound){el.dataset.pfBound="1";el.onclick=function(e){try{e.preventDefault();e.stopPropagation()}catch(x){}setLibraryView(nav[id])}}})}
+function libraryAddAction(){
+  var filter=state.library.filter||"prompt",folderOpen=(state.library.folderId||"all")!=="all",favorites=!!state.library.favoritesOnly;
+  try{
+    if(favorites){openLibraryFavoritePicker();return}
+    if(filter==="prompt"||folderOpen){openLibraryNewPromptEditor();return}
+    if(filter==="template"){openLibraryNewTemplateEditor();return}
+    if(filter==="instruction"){openInstructionEditor(null);return}
+    if(filter==="folder"){createLibraryFolder();return}
+    openLibraryNewPromptEditor();
+  }catch(err){try{st("Could not start this action: "+(err&&err.message?err.message:String(err)),"bad")}catch(e){}}
+}
+
+function openLibraryNewPromptEditor(){
+ var current=String(state.prompt||"").trim(),idea=String($("idea")?$("idea").value||"":"").trim();
+ var suggested=pfSmartSavedName("prompt",null);
+ var body='<label>Name</label><input id="promptEditName" type="text" maxlength="80" value="'+escapeHtml(suggested)+'">'+
+  '<label>Prompt</label><textarea id="promptEditBody" class="template-pattern" placeholder="Paste or write the finished prompt you want to keep.">'+escapeHtml(current)+' </textarea>'+
+  '<label>Why keep this? <span class="muted">optional</span></label><textarea id="promptEditDescription" style="min-height:90px" placeholder="What makes this prompt worth keeping?">'+escapeHtml(idea?'Created from: '+idea:'')+'</textarea>'+
+  '<label>Folder</label><select id="promptEditFolder">'+libraryFolderOptions("root")+'</select>'+
+  '<div class="note">This creates a library record directly. It does not change your current Forge result.</div>';
+ openLibraryEditor("New saved prompt","Add a prompt directly to your local library.",body,[
+  {label:"Cancel",fn:closeLibraryEditor},
+  {label:"Save prompt",fn:function(){
+    var name=$("promptEditName").value.trim(),prompt=$("promptEditBody").value.trim(),desc=$("promptEditDescription").value.trim(),fid=$("promptEditFolder").value||"root";
+    if(!name){st("Give the prompt a name.","warn");return Promise.resolve()}
+    if(!prompt){st("Enter the finished prompt you want to save.","warn");$("promptEditBody").focus();return Promise.resolve()}
+    var now=pfNow(),rec={id:pfId("prompt"),type:"prompt",name:name,description:desc,createdAt:now,updatedAt:now,folderId:fid,favorite:false,mode:"image",idea:idea,prompt:prompt,negative:"",snapshot:state.prompt?pfCurrentSnapshot():{}};
+    pfRecordPromptRevision(rec,"original save");
+    return pfDbPut(rec).then(function(saved){state.library.items.push(saved);closeLibraryEditor();renderLibrary();st("Prompt added to your library.","ok")}).catch(function(e){st("Could not save prompt: "+e.message,"bad")});
+  }}
+ ]);
+ setTimeout(function(){if($("promptEditBody"))$("promptEditBody").focus({preventScroll:true})},40);
+}
+
+function openLibraryNewTemplateEditor(){
+ var current=String(state.prompt||"").trim();
+ var body='<label>Name</label><input id="templateEditName" type="text" maxlength="80" value="Reusable Template">'+
+  '<label>Template pattern</label><textarea id="templatePattern" class="template-pattern" placeholder="Write the reusable prompt pattern. Use {{character}} and other variables where you want them.">'+escapeHtml(current)+'</textarea>'+
+  '<div class="note">You can add variables manually after saving. Use the Template editor to refine their names, examples and choices.</div>';
+ openLibraryEditor("New template","Create a reusable prompt pattern directly from the Library.",body,[
+  {label:"Cancel",fn:closeLibraryEditor},
+  {label:"Save template",fn:function(){
+    var name=$("templateEditName").value.trim(),pattern=$("templatePattern").value.trim();
+    if(!name){st("Give the template a name.","warn");return Promise.resolve()}
+    if(!pattern){st("Enter a template pattern.","warn");$("templatePattern").focus();return Promise.resolve()}
+    var vars=templateExtractVariables(pattern),now=pfNow(),rec={id:pfId("template"),type:"template",name:name,description:"Reusable prompt pattern",createdAt:now,updatedAt:now,folderId:"root",favorite:false,mode:"image",pattern:pattern,basePrompt:current,variables:vars,variableMeta:vars.map(function(v){var choices=templateVariableDefaultsMeta(v);return{name:v,example:"",description:templateVariableDescription(v),type:choices.length?"choice":"text",choices:choices,required:false}}),recipe:{snapshot:pfCurrentSnapshot(),savedLocks:state.locks.slice()}};
+    return pfDbPut(rec).then(function(saved){state.library.items.push(saved);closeLibraryEditor();renderLibrary();st("Template added to your library.","ok")}).catch(function(e){st("Could not save template: "+e.message,"bad")});
+  }}
+ ]);
+ setTimeout(function(){if($("templatePattern"))$("templatePattern").focus({preventScroll:true})},40);
+}
+
+function openLibraryFavoritePicker(){
+ var candidates=state.library.items.filter(function(x){return x.type!=="folder"&&x.type!==""&& !x.favorite});
+ var body='<div class="note">Choose saved work to add to Favorites. Your existing items are not changed except for the favorite mark.</div>'+
+  (candidates.length?'<div class="library-detail">'+candidates.map(function(x){return '<button type="button" class="library-favorite-choice" data-id="'+escapeHtml(x.id)+'">☆ <strong>'+escapeHtml(x.name||"Untitled")+'</strong> <span class="muted">'+escapeHtml(x.type||"")+'</span></button>'}).join("")+'</div>':'<div class="library-empty"><strong>Everything is already favorited.</strong></div>');
+ openLibraryEditor("Add to Favorites","Pick anything you want to keep one tap away.",body,[{label:"Close",fn:closeLibraryEditor}]);
+ document.querySelectorAll(".library-favorite-choice").forEach(function(btn){btn.addEventListener("click",function(){var id=btn.getAttribute("data-id"),item=state.library.items.find(function(x){return x.id===id});if(!item)return;item.favorite=true;item.updatedAt=pfNow();pfDbPut(item).then(function(){closeLibraryEditor();renderLibrary();st("Added to Favorites.","ok")}).catch(function(e){st("Could not update favorite: "+e.message,"bad")})})});
+}
+
+function bindLibraryInputs(){
+ if($("librarySearch")&&!$("librarySearch").dataset.pfBound){$("librarySearch").dataset.pfBound="1";$("librarySearch").addEventListener("input",function(){state.library.query=this.value;renderLibrary()})}
+ if($("libraryFilter")&&!$("libraryFilter").dataset.pfBound){$("libraryFilter").dataset.pfBound="1";$("libraryFilter").addEventListener("change",function(){state.library.filter=this.value;state.library.folderId="all";state.library.favoritesOnly=false;renderLibrary()})}
+ if($("librarySort")&&!$("librarySort").dataset.pfBound){$("librarySort").dataset.pfBound="1";$("librarySort").addEventListener("change",function(){state.library.sort=this.value;renderLibrary()})}
+ if($("libraryFolderSelect")&&!$("libraryFolderSelect").dataset.pfBound){$("libraryFolderSelect").dataset.pfBound="1";$("libraryFolderSelect").addEventListener("change",function(){setLibraryFolder(this.value)})}
+}
+
 function updateTargetFromMode(){renderTarget()}
-restoreCanonSource();loadSettings();setMode("image");renderLocks();bindLibraryInputs();refreshLibrary().then(function(){renderSavedInstructionQuick()}).catch(function(){});
+// v25.38.9: publish UI entry points BEFORE initialization so a storage/library error
+// can never prevent the main navigation buttons from working.
+window.recreateChooseAllProperties=recreateChooseAllProperties;window.recreateChooseRecommended=recreateChooseRecommended;window.recreateClearProperties=recreateClearProperties;window.compileChosenRecreate=compileChosenRecreate;window.openSettings=openSettings;window.closeSettings=closeSettings;window.setMode=setMode;window.setLevel=setLevel;window.forge=forge;window.safetyRewrite=safetyRewrite;window.analyzeRecreate=analyzeRecreate;window.clearRecreate=clearRecreate;
+window.analyzeReference=analyzeReference;window.applyReference=applyReference;window.setLore=setLore;window.startWorkflow=startWorkflow;window.applyWorkflow=applyWorkflow;window.cancelWorkflow=cancelWorkflow;
+window.addLock=addLock;window.copyOutput=copyOutput;window.copyNegative=copyNegative;window.copyLore=copyLore;window.downloadLore=downloadLore;window.contentChanged=contentChanged;window.safetyChanged=safetyChanged;window.openLibrary=openLibrary;window.closeLibrary=closeLibrary;window.closeLibraryEditor=closeLibraryEditor;window.saveCurrentPrompt=saveCurrentPrompt;window.saveCurrentTemplate=saveCurrentTemplate;window.createLibraryFolder=createLibraryFolder;window.openTemplateEditor=openTemplateEditor;window.analyzeTemplateWithAI=analyzeTemplateWithAI;window.openTemplateUseEditor=openTemplateUseEditor;window.editTemplate=editTemplate;window.useTemplate=useTemplate;window.removeTemplateVariable=removeTemplateVariable;window.makeSelectionPlaceholder=makeSelectionPlaceholder;window.applySuggestion=applySuggestion;window.viewEvidenceAtIndex=viewEvidenceAtIndex;
+window.libraryAddAction=libraryAddAction;window.setLibraryView=setLibraryView;window.setLibraryFolder=setLibraryFolder;window.toggleLibraryFavorite=toggleLibraryFavorite;window.toggleFavoritesFilter=toggleFavoritesFilter;window.moveLibraryItem=moveLibraryItem;window.refreshLibrary=refreshLibrary;window.openInstructionEditor=openInstructionEditor;window.addInstructionToRequest=addInstructionToRequest;window.openInstructionPicker=openInstructionPicker;
+window.saveAI=saveAI;window.saveSettings=saveSettings;window.loadCanonSource=loadCanonSource;window.clearCanonSource=clearCanonSource;window.saveCanonSource=saveCanonSource;window.disableApi=disableApi;window.resetUsage=resetUsage;window.testConnection=testConnection;window.loadModels=loadModels;window.loadRequestDirection=loadRequestDirection;window.addVersionFromForge=addVersionFromForge;window.openAddPromptVersion=openAddPromptVersion;
+// Initialization is deliberately isolated: optional library persistence must never stop the core UI.
+try{restoreCanonSource()}catch(e){console.warn("canon restore:",e)}
+try{loadSettings()}catch(e){console.warn("settings load:",e)}
+try{setMode("image")}catch(e){console.warn("mode init:",e)}
+try{renderLocks()}catch(e){console.warn("lock init:",e)}
+try{bindLibraryInputs()}catch(e){console.warn("library bindings:",e)}
+try{refreshLibrary().then(function(){try{renderSavedInstructionQuick()}catch(e){}}).catch(function(e){console.warn("library refresh:",e)})}catch(e){console.warn("library init:",e)}
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("libraryEditorModal")&&!$("libraryEditorModal").classList.contains("hidden"))closeLibraryEditor()});
 if($("recreateTarget"))$("recreateTarget").addEventListener("change",function(){localStorage.setItem("pf24_recreateTarget",this.value)});
 if($("recreateCustom")){ $("recreateCustom").value=localStorage.getItem("pf25_recreateCustom")||""; $("recreateCustom").addEventListener("input",function(){localStorage.setItem("pf25_recreateCustom",this.value)}); }
@@ -2356,13 +2658,16 @@ try{var savedLocks=JSON.parse(localStorage.getItem("pf24_locks")||"[]");if(Array
 window.saveAI=saveAI;window.saveSettings=saveSettings;window.loadCanonSource=loadCanonSource;window.clearCanonSource=clearCanonSource;window.saveCanonSource=saveCanonSource;window.disableApi=disableApi;window.resetUsage=resetUsage;window.testConnection=testConnection;window.loadModels=loadModels;window.loadRequestDirection=loadRequestDirection;
 try{loadRequestDirection();}catch(e){}
 ["requestDirection","requestStructure"].forEach(function(id){var el=$(id);if(el){el.addEventListener("change",saveRequestDirection);el.addEventListener("input",saveRequestDirection);}});
+["framing","pose","angle","camera","dof","lighting","artStyle","grade","composition","atmosphere"].forEach(function(id){var el=$(id);if(el&&!el.dataset.pfVisualBound){el.dataset.pfVisualBound="1";el.addEventListener("change",applyCurrentVisualPreferences);}});
 })();
 </script>
+
+
 <script>
 (function(){
   if(!('serviceWorker' in navigator)) return;
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('./sw.js?v=25.38.3',{scope:'./',updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('./sw.js?v=25.38.20',{scope:'./',updateViaCache:'none'}).then(function(reg){
       // Force GitHub Pages to check the new worker instead of keeping an older
       // cached application shell. The previous build could remain visible on
       // phones even after the files had been replaced.
@@ -2381,13 +2686,12 @@ try{loadRequestDirection();}catch(e){}
       if(el && !navigator.onLine){el.textContent='Offline mode available after first load.';}
       console.warn('Prompt Forge service worker:',err);
     });
-    navigator.serviceWorker.addEventListener('controllerchange',function(){
-      if(sessionStorage.getItem('pf25_sw_reloaded')==='1')return;
-      sessionStorage.setItem('pf25_sw_reloaded','1');
-      window.location.reload();
-    });
+    // Do not force-reload the page on controller changes; a forced reload can
+    // interrupt an active mobile session. The next navigation uses the new shell.
   });
 })();
 </script>
+
+
 </body>
 </html>
