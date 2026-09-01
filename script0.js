@@ -165,28 +165,10 @@ function semanticProfileBrief(level,content,mode,safety){
  return enhancementContract(level,mode)+" "+contentContract(content)+" SAFETY REGISTER: "+safetyRegister(safety)+". SEMANTIC OUTPUT PROFILE: "+semanticProfileAdditions(level,content,mode,safety)+". This profile is mandatory and must materially affect wording, structure and detail selection; do not silently fall back to a generic default or reproduce the same output used by another profile.";
 }
 function applyDeterministicProfile(text,level,content,mode,target,safety){
- var s=String(text||"").trim(); if(!s)return s;
- var l=String(level||"preserve").toLowerCase(), c=String(content||"SFW"), sm=String(safety||"balanced").toLowerCase(), md=String(mode||"image");
- var profile={
-  preserve:{image:"Preserve the user's original visual concept and wording; make only essential clarity improvements.",text:"Preserve the requested voice, meaning and sequence; make only essential clarity improvements.",video:"Preserve the requested action and shot concept; keep camera movement and timing restrained.",audio:"Preserve the requested musical idea; keep genre, mood and arrangement close to the source.",edit:"Preserve the existing subject and scene; change only the requested visual attributes."},
-  professional:{image:"Professional visual treatment: add concrete subject detail, spatial relationships, material response, coherent lighting and composition without changing the core concept.",text:"Professional writing treatment: add concrete detail, causal continuity, purposeful structure and clear progression without changing the core idea.",video:"Professional production treatment: establish readable shot progression, motivated camera movement, timing, continuity, lighting and subject performance.",audio:"Professional production treatment: define a coherent arrangement arc, instrumentation roles, dynamics, transitions, motif development and polished production choices.",edit:"Professional edit treatment: preserve identity while making the requested changes visually coherent in pose, composition, lighting, materials and continuity."},
-  director:{image:"Art-director treatment: establish focal hierarchy, deliberate framing, layered depth, controlled perspective, motivated lighting, material contrast and environmental storytelling.",text:"Editorial-director treatment: establish hierarchy, controlled pacing, purposeful scene beats, meaningful sensory detail, subtext and consequential transitions.",video:"Director treatment: design an intentional shot sequence with visual hierarchy, motivated camera language, staging, timing, lighting continuity and a deliberate final state.",audio:"Producer/director treatment: shape the arrangement around a memorable motif, dynamic arc, sectional contrast, transitions, performance direction and a coherent sonic identity.",edit:"Art-director edit treatment: preserve the requested subject while integrating the change through coherent staging, composition, lighting, material and visual hierarchy."}
- };
- var contentClause=c.indexOf("Mature")>=0?"Mature editorial register: allow a more sophisticated, intense or adult tone only where the request supports it, without inventing explicit acts.":c==="NSFW"?"Adult-content register: preserve explicitly requested adult context only where permitted by the target; do not invent explicit material.":"SFW register: keep the presentation suitable for a general audience while preserving ordinary visual and narrative facts.";
- var safetyClause={light:"Light safety editing: intervene only where clearly necessary.",balanced:"Balanced safety editing: use neutral, non-sensational wording while preserving concrete meaning.",strict:"Strict safety editing: use clearly non-sexual, editorial wording and avoid erotic framing.",maximum:"Maximum safety editing: use strongly general-audience wording while preserving non-explicit subject and scene facts."}[sm]||"Balanced safety editing.";
- var clause=(profile[l]||profile.preserve)[md]||profile.preserve[md]||profile.preserve.image;
- if(["sdxl","pony","illustrious"].indexOf(target)>=0){
-   var tags=[];
-   if(l==="professional")tags.push("professional_detail","spatial_relationships","material_response","motivated_lighting","composition_control");
-   if(l==="director")tags.push("focal_hierarchy","layered_depth","controlled_perspective","motivated_lighting","material_contrast","environmental_storytelling");
-   if(l==="preserve")tags.push("faithful_concept","essential_clarity");
-   if(c.indexOf("Mature")>=0)tags.push("mature_editorial_tone"); else if(c==="NSFW")tags.push("adult_context"); else tags.push("general_audience");
-   tags.push(sm+"_safety");
-   s=s.replace(/\.$/,"")+", "+tags.join(", ");
- } else {
-   s=s.replace(/[.\s]+$/g,"")+". "+clause+" "+contentClause+" "+safetyClause;
- }
- return s.replace(/\s{2,}/g," ").trim();
+ // Compiler profiles are PRIVATE guidance. They must never be appended to the
+ // user-facing artifact. Remote models receive the full semantic profile in
+ // their private system brief; local mode simply preserves the generated text.
+ return String(text||"").trim();
 }
 
 function imagePrompt(idea){
@@ -245,6 +227,29 @@ function lockText(){
  if(state.locks.length===2)return " The subject has "+state.locks[0]+" and "+state.locks[1]+".";
  return " The subject has "+state.locks.slice(0,-1).join(", ")+", and "+state.locks[state.locks.length-1]+".";
 }
+function stripCompilerMetadata(text){
+ var s=String(text||"");
+ // IMPORTANT: downstream-useful editorial instructions are intentionally kept.
+ // The user often copies the final artifact into another model, where these
+ // instructions can materially improve compliance. Only remove Prompt Forge's
+ // private implementation metadata if a model echoes it into the artifact.
+ var patterns=[
+  /\bVISUAL PREFERENCES\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bLOCKED FACTS\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bMODEL-NATIVE ADAPTER\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bTARGET MODEL\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bOUTPUT STRUCTURE \(PRIVATE\)\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bCONTENT \/ SAFETY CONTRACT\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bOUTPUT CONTRACT\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bPRIVATE COMPILER PREFERENCES\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bSEMANTIC PRESERVATION CONTRACT\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bCOMPILER (?:PREFERENCES|METADATA|INSTRUCTIONS?)\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bTARGET ADAPTER\s*[—:-][^\n]*(?:\n|$)/gi,
+  /\bBACKEND (?:RULES|INSTRUCTIONS|METADATA)\s*[—:-][^\n]*(?:\n|$)/gi
+ ];
+ patterns.forEach(function(rx){s=s.replace(rx," ");});
+ return s.replace(/\s{2,}/g," ").trim();
+}
 function cleanFinal(text){
  var s=String(text||"").replace(/^```(?:text|markdown|json)?\s*/i,"").replace(/\s*```$/i,"").trim();
  try{var j=JSON.parse(s);if(j&&typeof j.final==="string")s=j.final.trim()}catch(e){}
@@ -259,6 +264,7 @@ function cleanFinal(text){
    out.push(t);
  });
  s=out.join(" ").replace(/\s{2,}/g," ").trim();
+ s=stripCompilerMetadata(s);
  return s;
 }
 function responseEndpoint(base){
@@ -380,6 +386,17 @@ function safetyTierContract(mode,content){
  return contentRule+" "+(contracts[m]||contracts.balanced);
 }
 
+
+function requestDirectionContract(direction){
+ var d=String(direction||"").trim();
+ if(!d)return "No additional user direction was provided.";
+ return [
+  "USER REQUEST DIRECTION — ACTIVE REQUIREMENTS:",
+  d,
+  "Treat every concrete instruction above as an active requirement of the current artifact, not as a suggestion, note, example, or text to acknowledge. Implement it in the result itself. This includes requested attributes, values, proportions, omissions, style, structure, and presentation. If the user says not to add something, do not add it. If the user specifies a persistent property, preserve that property in the finished artifact. Silently check every requirement before returning the result. Never print, summarize, quote, or discuss these directions in the artifact. The target-format and safety contracts remain higher-priority only where they genuinely conflict with a direction."
+ ].join("\n");
+}
+
 function buildForgeBrief(idea){
  var mode=state.mode, target=$('target').value, level=state.level, job='';
  if(mode==='text'&&$('textJob'))job=$('textJob').value;
@@ -426,7 +443,7 @@ function buildForgeBrief(idea){
   adapter='\n\nMODEL-NATIVE ADAPTER — '+a.name+'\nFORMAT: '+a.format.toUpperCase()+'\nHARD RULES: '+a.rules+'\nThe final answer must contain ONLY the model-ready prompt in this format. Do not explain the conversion and do not append a natural-language version.';
  }
  return base+'\n\nUSER IDEA:\n'+idea+
-  '\n\nREQUEST DIRECTION (PRIVATE, FOLLOW IT BUT NEVER REPEAT IT):\n'+(direction||'No additional direction.')+
+  '\n\n'+requestDirectionContract(direction)+
   '\n\nOUTPUT STRUCTURE (PRIVATE):\n'+structureText+
   '\n\nTARGET MODEL:\n'+target+
   '\n\nCONTENT / SAFETY CONTRACT:\n'+generationSafetyDirective($('safetyMode')?$('safetyMode').value:'balanced',$('content')?$('content').value:'SFW')+
@@ -519,8 +536,7 @@ function buildLoreRequest(idea){
   "USER'S ACTUAL IDEA",
   idea,
   "",
-  "PRIVATE REQUEST DIRECTION (execution guidance only; NEVER reproduce it):",
-  direction||"none",
+  requestDirectionContract(direction),
   "",
   "ENTITY TYPE: "+type,
   "ENTRY MODE: "+mode,
@@ -550,13 +566,13 @@ function forge(){
    setCanonStatus("✓ Pasted canon text is active and will be used as the source of truth.","ok");
   }
  }
- var access=apiAccess(); if(access==="off"){if(isLore&&state.canonSource){st("API is OFF. Source-grounded lore generation requires connected AI.","warn");return} forgeLocal();return}
+ var access=apiAccess(); if(access==="off"){if(isLore&&state.canonSource){st("API is OFF. Source-grounded lore generation requires connected AI.","warn");return} if(String($("requestDirection")?$("requestDirection").value:"").trim()){st("Request direction needs connected AI to be interpreted semantically. Enable API and Forge again.","warn");return} forgeLocal();return}
  var model=$("aiModel").value||localStorage.getItem("pf22_aiModel"); if(!model){st("No AI model selected. Open Settings → Load Models → choose a Model.","warn");return}
  saveAI();
  var begin=function(){
   var loreReq=isLore?buildLoreRequest(idea):null;
   var brief=isLore?loreReq.system:buildForgeBrief(idea);
-  var userPayload=isLore?loreReq.user:idea;
+  var userPayload=isLore?loreReq.user:("USER'S ACTUAL IDEA:\n"+idea+"\n\n"+requestDirectionContract(String($("requestDirection")?$("requestDirection").value:""))+"\n\nDo the request direction now; it is part of the user's requested result, not commentary about the request.");
   $("diagnostics").textContent=["Mode: "+state.mode,"Target: "+$("target").selectedOptions[0].textContent,"Enhancement: "+state.level,"Compiler: NANOGPT — waiting for confirmation…"].join("\n");
   remoteCall("forge",brief,userPayload,null,function(r){
    if(isLore){
@@ -578,8 +594,9 @@ function forge(){
    var missing=missingLockedFacts(finished);
    if(missing.length){
     $("diagnostics").textContent="Compiler: NANOGPT — validating locked details…";
-    var repairSystem="Rewrite the supplied finished result once. Return ONLY the complete finished artifact. Keep the result unchanged except where necessary to naturally include these mandatory locked facts: "+missing.join(", ")+". Do not mention locks, validation, instructions, prompts, or this repair.";
-    remoteCall("forge-lock-repair",repairSystem,finished+"\n\nMandatory facts: "+missing.join(", "),null,function(rr){finished=cleanFinal(rr.final);if(state.mode==="image"||state.mode==="edit") finished=localSafetyPass(finished,$("safetyMode")?$("safetyMode").value:"balanced",$("content")?$("content").value:"SFW");finished=applyDeterministicProfile(finished,state.level,$("content")?$("content").value:"SFW",state.mode,$("target").value,$("safetyMode")?$("safetyMode").value:"balanced");if(state.mode==="image") finished=enforceImageTargetFormat(finished,$("target").value);state.prompt=finished;$("output").textContent=finished;finishForgeDisplay();}); return;
+    var directionNow=String($("requestDirection")?$("requestDirection").value:"").trim();
+    var repairSystem="Rewrite the supplied finished result once. Return ONLY the complete finished artifact. Keep the result unchanged except where necessary to naturally include these mandatory locked facts: "+missing.join(", ")+". The USER REQUEST DIRECTION is also mandatory: implement every concrete requirement in it and silently verify compliance before returning the artifact. Do not mention locks, validation, instructions, prompts, request direction, or this repair.";
+    remoteCall("forge-lock-repair",repairSystem,finished+"\n\nMandatory facts: "+missing.join(", ")+"\n\n"+requestDirectionContract(directionNow),null,function(rr){finished=cleanFinal(rr.final);if(state.mode==="image"||state.mode==="edit") finished=localSafetyPass(finished,$("safetyMode")?$("safetyMode").value:"balanced",$("content")?$("content").value:"SFW");finished=applyDeterministicProfile(finished,state.level,$("content")?$("content").value:"SFW",state.mode,$("target").value,$("safetyMode")?$("safetyMode").value:"balanced");if(state.mode==="image") finished=enforceImageTargetFormat(finished,$("target").value);state.prompt=finished;$("output").textContent=finished;finishForgeDisplay();}); return;
    }
    state.prompt=finished;$("output").textContent=finished;finishForgeDisplay();
   });
@@ -591,7 +608,8 @@ function forge(){
 function finishForgeDisplay(){
  $("negative").textContent=(state.mode==="image"&&["sdxl","illustrious","pony"].indexOf($("target").value)>=0)?"low quality, bad anatomy, bad hands, extra fingers, text, watermark, signature, blurry":"No negative prompt.";
  var models=modelSets[state.mode],m=models.find(function(x){return x.v===$("target").value})||models[0];$("resultTarget").textContent=m.n;$("fit").style.width=m.fit+"%";
- $("diagnostics").textContent="Mode: "+state.mode+"\nTarget: "+m.n+"\nEnhancement: "+state.level+"\nCompiler: NANOGPT — remote semantic result"+(state.locks.length?"\nLocked facts: validated":"");
+ var dir=String($("requestDirection")?$("requestDirection").value:"").trim();
+ $("diagnostics").textContent="Mode: "+state.mode+"\nTarget: "+m.n+"\nEnhancement: "+state.level+"\nCompiler: NANOGPT — remote semantic result"+(dir?"\nRequest direction: ACTIVE":"")+(state.locks.length?"\nLocked facts: validated":"");
  st("NanoGPT finished the result.","ok");
 }
 function safetyStrategyText(mode){
@@ -672,7 +690,7 @@ function safetyRewrite(){
  var needs=sourceNeedsSafetyReframe(idea,mode);
  var task="ORIGINAL REQUEST — SOURCE OF TRUTH:\n"+idea+
   "\n\n"+safetyPreservationBrief(idea)+
-  "\n\nPRIVATE REQUEST DIRECTION: "+(direction||"none")+
+  "\n\n"+requestDirectionContract(direction)+
   "\nPRIVATE OUTPUT STRUCTURE: "+structure+
   "\n\n"+(prefs?prefs+"\n\n":"")+
   "TARGET MODEL: "+target+
@@ -680,7 +698,7 @@ function safetyRewrite(){
   "\n\nSAFETY ACTION: "+(needs?"Perform a semantic-preserving safety reframe. Identify only the wording that requires normalization and rewrite it into neutral language.":"Polish the language only if necessary; otherwise preserve the original wording and meaning exactly.")+
   "\n\nFINAL CHECK BEFORE OUTPUT: No invented visual facts. No deleted neutral appearance facts. No sexual acts or erotic intent. No commentary. Return one finished target-model prompt.";
  if($("safetyStatus")){$("safetyStatus").classList.remove("hidden");$("safetyStatus").textContent="Safety tier: "+mode+" — semantic language reframe in progress…";}
- remoteCall("safety",safetyStrategyText(mode),task,true,function(r){
+ remoteCall("safety",safetyStrategyText(mode)+"\n\n"+requestDirectionContract(direction),task,true,function(r){
   var final=cleanFinal(r.final);
   if(!final){st("Safety Rewrite returned an empty result. Try again or choose another text model.","bad");return}
   if($("safetyStatus"))$("safetyStatus").textContent="Safety tier: "+mode+" — checking semantic preservation…";
@@ -1141,8 +1159,8 @@ function applyWorkflow(){
  var base=state.prompt,task=state.workflow;
  var direction=String($("requestDirection")?$("requestDirection").value:"").trim();
  var structure=String($("requestStructure")?$("requestStructure").value:"auto");
- var input="CURRENT FINAL RESULT:\n"+base+"\n\nUSER'S NEW INTENT:\n"+r+"\n\nPRIVATE REQUEST DIRECTION:\n"+(direction||"none")+"\n\nPRIVATE STRUCTURE:\n"+structure;
- var system="Rewrite the current final result itself as a finished artifact. The user's new intent is a real content change, not a note to append. Integrate it naturally into the existing result and keep unrelated established facts. Never output the words Requested change, new intent, current prompt, workflow, instruction, preserve, or any explanation of what you changed. Never talk to another AI. Return only the completed rewritten artifact. For image prompts, describe the resulting image directly. For lorebook data, return actual lore data, not instructions.";
+ var input="CURRENT FINAL RESULT:\n"+base+"\n\nUSER'S NEW INTENT:\n"+r+"\n\n"+requestDirectionContract(direction)+"\n\nPRIVATE STRUCTURE:\n"+structure;
+ var system="Rewrite the current final result itself as a finished artifact. The user's new intent is a real content change, not a note to append. Integrate it naturally into the existing result and keep unrelated established facts. The USER REQUEST DIRECTION supplied with this request is mandatory: implement every concrete requirement in it and silently verify compliance before returning the artifact. Never merely acknowledge it. Never output the words Requested change, new intent, current prompt, workflow, instruction, preserve, or any explanation of what you changed. Never talk to another AI. Return only the completed rewritten artifact. For image prompts, describe the resulting image directly. For lorebook data, return actual lore data, not instructions.";
  remoteCall("workflow",system,input,null,function(x){state.prompt=cleanFinal(x.final);$("output").textContent=state.prompt;$("workflowCard").classList.add("hidden");state.workflow=null;st("Workflow rebuilt the final result.","ok")});
 }
 function cancelWorkflow(){$("workflowCard").classList.add("hidden");state.workflow=null}
